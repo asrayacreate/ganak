@@ -1511,7 +1511,7 @@ var VOL_L = [ ["m3",["घन मिटर","Cubic metre"],"cu.m",1000], ["l",["�
 /* nominal mix parts + water litres per 50 kg bag: IS 456 Table 9 (M10 34, M15 32, M20 30 L); M25 at w/c 0.50 (Table 5) */
 var MIX = { M10:[1,3,6,34], M15:[1,2,4,32], M20:[1,1.5,3,30], M25:[1,1,2,25] };
 /* NEA domestic single phase: slab size, label, Settings rate key (0–20 key depends on meter); service charge by meter × slab */
-var NEA_SL = [ [20,"०–२०","0–20",""], [10,"२१–३०","21–30","e21"], [20,"३१–५०","31–50","e31"], [100,"५१–१५०","51–150","e51"], [100,"१५१–२५०","151–250","e51"], [Infinity,"२५१+","251+","e251"] ];
+var NEA_SL = [ [20,"०–२०","0–20",""], [10,"२१–३०","21–30","e21"], [20,"३१–५०","31–50","e31"], [50,"५१–१००","51–100","e51"], [150,"१०१–२५०","101–250","e51"], [Infinity,"२५१+","251+","e251"] ];
 var NEA_SC = { "5":[30,50,50,75,100,150], "15":[50,75,75,100,125,175], "30":[75,100,100,125,150,200], "60":[125,125,125,150,200,250] };
 function sigFmt(x){ var a = Math.abs(x); return fmt(x, a>=1000 ? 2 : a>=1 ? 4 : a>=0.001 ? 6 : 9); }
 /* ---- v6.7 tool data ---- */
@@ -1548,8 +1548,8 @@ var HOLI = { 2082:[[9,15,"h","तमु ल्होसार","Tamu Lhosar"],[1
   [6,3,"h","संविधान दिवस","Constitution Day"],[6,9,"v","इन्द्रजात्रा (उपत्यका)","Indra Jatra (valley)"],[6,25,"h","घटस्थापना","Ghatasthapana"],[6,31,"h","दशैं बिदा","Dashain holiday"],
   [7,1,"h","दशैं बिदा","Dashain holiday"],[7,2,"h","दशैं बिदा","Dashain holiday"],[7,3,"h","दशैं बिदा","Dashain holiday"],[7,4,"h","दशैं बिदा","Dashain holiday"],[7,5,"h","दशैं बिदा","Dashain holiday"],[7,6,"h","दशैं बिदा","Dashain holiday"],
   [7,22,"h","लक्ष्मी पूजा (तिहार)","Laxmi Puja (Tihar)"],[7,23,"h","तिहार बिदा","Tihar holiday"],[7,24,"h","तिहार बिदा","Tihar holiday"],[7,25,"h","भाइटीका","Bhai Tika"],[7,26,"h","तिहार बिदा","Tihar holiday"],[7,29,"h","छठ पर्व","Chhath"],
-  [9,9,"h","उधौली पर्व · योमरी पुन्ही","Udhauli · Yomari Punhi"],[9,10,"h","क्रिसमस","Christmas"],[9,15,"h","तमु ल्होसार","Tamu Lhosar"],[10,1,"h","माघे संक्रान्ति","Maghe Sankranti"],[10,16,"h","शहीद दिवस","Martyrs' Day"],[10,24,"h","सोनाम ल्होसार","Sonam Lhosar"],
-  [10,28,"f","सरस्वती पूजा (शैक्षिक संस्था)","Saraswati Puja (schools)"],[11,22,"h","महाशिवरात्रि","Maha Shivaratri"],[11,25,"h","ग्याल्पो ल्होसार","Gyalpo Lhosar"],[12,8,"h","फागु पूर्णिमा (तराई)","Fagu Purnima (Terai)"],[12,23,"v","घोडेजात्रा (उपत्यका)","Ghode Jatra (valley)"]] };
+  [9,9,"h","उधौली पर्व · योमरी पुन्ही","Udhauli · Yomari Punhi"],[9,10,"h","क्रिसमस","Christmas"],[9,15,"h","तमु ल्होसार","Tamu Lhosar"],[9,27,"h","पृथ्वी जयन्ती · राष्ट्रिय एकता दिवस","Prithvi Jayanti · National Unity Day"],[10,1,"h","माघे संक्रान्ति","Maghe Sankranti"],[10,16,"h","शहीद दिवस","Martyrs' Day"],[10,24,"h","सोनाम ल्होसार","Sonam Lhosar"],
+  [10,28,"f","सरस्वती पूजा (शैक्षिक संस्था)","Saraswati Puja (schools)"],[11,7,"h","प्रजातन्त्र दिवस","Democracy Day"],[11,22,"h","महाशिवरात्रि","Maha Shivaratri"],[11,24,"f","अन्तर्राष्ट्रिय महिला दिवस (महिला कर्मचारी)","International Women's Day (women employees)"],[11,25,"h","ग्याल्पो ल्होसार","Gyalpo Lhosar"],[12,7,"h","फागु पूर्णिमा (पहाड)","Fagu Purnima (hills)"],[12,8,"h","फागु पूर्णिमा (तराई)","Fagu Purnima (Terai)"],[12,23,"v","घोडेजात्रा (उपत्यका)","Ghode Jatra (valley)"]] };
 var HOLI_PART = { 2082:1 };
 function tithiName(ti){ return (ti===14) ? ["पूर्णिमा","Purnima"] : (ti===29) ? ["औंसी","Aunsi"] : [(ti<15?"शुक्ल ":"कृष्ण ")+TITHI[ti%15], (ti<15?"Shukla ":"Krishna ")+TITHI_EN[ti%15]]; }
 function rupeeWords(x){                                 /* "… रुपैयाँ … पैसा मात्र" for बिजक */
@@ -2172,7 +2172,9 @@ var TOOLS = [
     var birth = new Date(by,bm-1,bd);
     if(birth > now) return {err:["जन्ममिति भविष्यमा छ।","Birth date is in the future."]};
     var y=ty-by, m=tm-bm, d=td-bd;
-    if(d<0){ m--; d += new Date(ty,tm-1,0).getDate(); }
+    if(d<0){   /* count the days from the last monthly birthday; a short month (born 31, now after February) ends on its own last day */
+      m--; var pm = new Date(ty,tm-1,0).getDate(); d = pm - Math.min(bd, pm) + td;
+    }
     if(m<0){ y--; m += 12; }
     var today0 = new Date(ty,tm-1,td);                       /* midnight, so the birthday itself counts as 0 */
     var days = Math.round((today0 - birth)/86400000);
@@ -2481,7 +2483,7 @@ var TOOLS = [
     $("#udAdd").addEventListener("click", function(){
       var nm = $("#udName").value.trim().replace(/\s+/g, " "), a = parseFloat($("#udAmt").value);
       if(!nm || !(a>0)){ alert(L("नाम र रकम दुवै हाल्नुहोस्।","Enter both name and amount.")); return; }
-      var D = load(); D.unshift({n:nm.slice(0,40), a:a, t:$("#udType").value, d:new Date().toISOString().slice(0,10)});
+      var D = load(); D.unshift({n:nm.slice(0,40), a:a, t:$("#udType").value, d:todayISO()});
       save(D); $("#udAmt").value = ""; if(!UD_VIEW) $("#udName").value = ""; render();
     });
     $("#udOut").addEventListener("click", function(e){
@@ -2494,7 +2496,7 @@ var TOOLS = [
       if(e.target.closest("#udSettle")){
         var q = udPeople(load()).filter(function(x){ return x.k === UD_VIEW; })[0]; if(!q || !q.bal) return;
         if(!confirm(L(q.n+" को "+money(q.bal)+" हिसाब चुक्ता भयो?", "Mark "+money(q.bal)+" with "+q.n+" as settled?"))) return;
-        var D = load(); D.unshift({n:q.n, a:Math.abs(q.bal), t:(q.bal > 0 ? "t" : "g"), d:new Date().toISOString().slice(0,10), s:1});
+        var D = load(); D.unshift({n:q.n, a:Math.abs(q.bal), t:(q.bal > 0 ? "t" : "g"), d:todayISO(), s:1});
         save(D); render(); return;
       }
       var b = e.target.closest("[data-udd]"); if(!b) return;
@@ -3147,15 +3149,17 @@ var TOOLS = [
       {k:"u",l:["महिनाको खपत","Units this month"],u:U.unit,d:120,sif:function(v){return v.m!=="r";}},
       {k:"r1",l:["अघिल्लो reading","Previous reading"],d:4520,w:1,sif:function(v){return v.m==="r";}},
       {k:"r2",l:["अहिलेको reading","Current reading"],d:4640,w:1,sif:function(v){return v.m==="r";}},
-      {k:"vt",l:["VAT","VAT"],t:"s",d:"5",o:[["5",["५% — ५० युनिटमाथिको महसुलमा","5% — on charges above 50 units"]],["0",["छैन","None"]]]} ],
+      {k:"vt",l:["VAT","VAT"],t:"s",d:"1",o:[["1",["१% — १५० युनिटमाथि (पुस २०८३ देखि)","1% — above 150 units (from Poush 2083)"]],["5",["५% — ५० युनिटमाथि (साउन–मंसिर २०८३)","5% — above 50 units (Shrawan–Mangsir 2083)"]],["0",["छैन","None"]]]} ],
+  prep:function(v){ if(v._vat !== "2083-09"){ if(v.vt === "5") v.vt = "1"; v._vat = "2083-09"; } },   /* bills saved before the Poush 2083 VAT change: move to the new rule once */
   calc:function(v){
     var u = (v.m==="r") ? n(v.r2)-n(v.r1) : n(v.u);
     if(v.m==="r" && n(v.r2) < n(v.r1)) return {err:["अहिलेको reading अघिल्लो भन्दा कम छ।","The current reading is below the previous one."]};
     if(u<=0) return {err:["खपत (युनिट) हाल्नुहोस्।","Enter the units consumed."]};
+    var free = (v.vt==="5") ? 50 : 150;                       /* units without VAT: 150 since 1 Poush 2083, 50 before */
     var rows = [ row(["महिनाको खपत","Units consumed"], fmt(u,2), U.unit) ], energy = 0, vatBase = 0, sc, keys;
     if(v.ph==="3"){
       var rk3 = (v.se==="d") ? "e3d" : "e3w", r3 = RATES[rk3];
-      keys = [rk3]; energy = u*r3; vatBase = Math.max(0, u-50)*r3; sc = (v.kv==="hi") ? 1800 : 1100;
+      keys = [rk3]; energy = u*r3; vatBase = Math.max(0, u-free)*r3; sc = (v.kv==="hi") ? 1800 : 1100;
       rows.push(row([fmt(u,2)+" युनिट × रु "+fmt(r3,2), fmt(u,2)+" units × Rs "+fmt(r3,2)], rs(energy), "", "sub"));
     } else {
       var amp = NEA_SC[v.amp] ? v.amp : "15", left = u, from = 0;
@@ -3165,22 +3169,22 @@ var TOOLS = [
         var q = Math.min(left, sl[0]), rt = RATES[sl[3] || ("e"+amp)];
         if(i===0 && amp==="5" && u<=20) rt = 0;                 /* 5A: up to 20 units — no energy charge */
         var amt = q*rt; energy += amt;
-        if(from+q > 50) vatBase += (from+q - Math.max(from,50))*rt;
+        if(from+q > free) vatBase += (from+q - Math.max(from,free))*rt;
         rows.push(row([sl[1]+" युनिट: "+fmt(q,2)+" × रु "+fmt(rt,2), sl[2]+" units: "+fmt(q,2)+" × Rs "+fmt(rt,2)], rs(amt), "", "sub"));
         left -= q; from += q;
       });
-      sc = NEA_SC[amp][u<=20 ? 0 : u<=30 ? 1 : u<=50 ? 2 : u<=150 ? 3 : u<=250 ? 4 : 5];
+      sc = NEA_SC[amp][u<=20 ? 0 : u<=30 ? 1 : u<=50 ? 2 : u<=100 ? 3 : u<=250 ? 4 : 5];
     }
-    var vat = (v.vt==="5") ? vatBase*0.05 : 0, tot = energy + sc + vat;
+    var vr = n(v.vt), vat = vatBase*vr/100, tot = energy + sc + vat;
     rows.push(row(["ऊर्जा शुल्क","Energy charge"], rs(energy), ""));
     rows.push(row(["सेवा शुल्क","Service charge"], rs(sc), ""));
-    if(vat > 0) rows.push(row(["VAT ५% (५० युनिटमाथि)","VAT 5% (above 50 units)"], rs(vat), "", "sub"));
+    if(vat > 0) rows.push(row(["VAT "+np(vr)+"% ("+np(free)+" युनिटमाथि)","VAT "+vr+"% (above "+free+" units)"], rs(vat), "", "sub"));
     if(!allRatesOk(keys)) rows.push(row(["⚠️ नमुना दर — Settings मा NEA दर Save गर्नुहोस्","⚠️ Example rates — save NEA rates in Settings"], "⚙", "", "sub"));
     rows.push(row(["जम्मा बिल","Total bill"], rs(tot), "", "big"));
     rows.push(row(["औसत प्रति युनिट","Average per unit"], rs(tot/u), "", "sub"));
     return { rows:rows,
-      note:["NEA घरायसी महसुल: ऊर्जा शुल्क slab-slab जोडिन्छ; सेवा शुल्क मिटर र जम्मा खपतको slab अनुसार एउटा। ५A मा २० युनिटसम्म ऊर्जा शुल्क लाग्दैन, २० नाघे पहिलो २० युनिट रु ३ मा। ३ फेज (400 V): सेवा शुल्क रु १,१०० (१० kVA सम्म) / १,८०० (माथि)। VAT ५% (२०८३/८४ बजेट, ५० युनिटमाथि) — असोज २०८३ मा हटाउने सहमति भएको छ, हटेपछि 'छैन' रोज्नुहोस्। दर Settings मा मिलाउनुहोस्; ठ्याक्कै बिलका लागि NEA को बिल हेर्नुहोस्।",
-            "NEA domestic tariff: energy is charged slab by slab; one service charge by meter size and total-consumption slab. 5A: no energy charge up to 20 units; above 20, the first 20 units are Rs 3. Three phase (400 V): service charge Rs 1,100 (up to 10 kVA) / 1,800 (above). 5% VAT (budget 2083/84, above 50 units) — removal was agreed in Asoj 2083; pick 'None' once it is gone. Set rates in Settings; your NEA bill is final."] };
+      note:["NEA घरायसी महसुल: ऊर्जा शुल्क slab-slab जोडिन्छ; सेवा शुल्क मिटर र जम्मा खपतको slab अनुसार एउटा। ५A मा २० युनिटसम्म ऊर्जा शुल्क लाग्दैन, २० नाघे पहिलो २० युनिट रु ३ मा। ३ फेज (400 V): सेवा शुल्क रु १,१०० (१० kVA सम्म) / १,८०० (माथि)। VAT: २०८३ पुस १ देखि महिनाको १५० युनिटसम्म छैन, त्योभन्दा माथिको ऊर्जा शुल्कमा १%; साउन–मंसिर २०८३ को बिलमा ५० युनिटमाथि ५%। दर Settings मा मिलाउनुहोस्; ठ्याक्कै बिलका लागि NEA को बिल हेर्नुहोस्।",
+            "NEA domestic tariff: energy is charged slab by slab; one service charge by meter size and total-consumption slab. 5A: no energy charge up to 20 units; above 20, the first 20 units are Rs 3. Three phase (400 V): service charge Rs 1,100 (up to 10 kVA) / 1,800 (above). VAT: from 1 Poush 2083 none up to 150 units a month, 1% on the energy charge above that; bills for Shrawan–Mangsir 2083 had 5% above 50 units. Set rates in Settings; your NEA bill is final."] };
   }},
 
 /* ---------------- सुन / गहना मूल्य (v6.6) ---------------- */
@@ -3989,7 +3993,7 @@ function brandHtml(){
     + ' · <a href="tel:9855069733" onclick="try{gtag(\'event\',\'call_click\')}catch(e){}" style="color:inherit;text-decoration:none">📞 9855069733</a></div></div>';
 }
 function footHtml(){
-  return '<footer>Ganak v11.2 · '+TOOLS.length+' '+S(UI.ntool)+' · '+S(UI.offline)
+  return '<footer>Ganak v11.3 · '+TOOLS.length+' '+S(UI.ntool)+' · '+S(UI.offline)
     + '<br>© 2026 PRERAK MULTIPURPOSE PVT LTD · Hetauda</footer>';
 }
 
@@ -4380,6 +4384,10 @@ function showOut(t, out){
   setSticky(S(big.l), big.v + (S(big.u) ? " " + S(big.u) : ""));
   if(t.post) t.post(out, box);   /* tool-specific decoration (पात्रो: tappable dates + day banner) */
 }
+/* every shared text says where the sum came from: the tool's own link, so the person who gets it can open it too */
+function SHARE_FOOT(){
+  return "Powered by PRERAK MULTIPURPOSE PVT LTD · Hetauda\n" + L("आफैं हिसाब गर्नुहोस्: ","Try it yourself: ") + "https://asrayacreate.github.io/ganak/" + (cur ? "#"+cur.id : "");
+}
 function shareText(){
   var t = cur, A = ["📐 Ganak — " + S(t.nm), "─────────────"];
   if(t.custom){ A.push(t.share()); }
@@ -4394,7 +4402,7 @@ function shareText(){
     A.push("─────────────");
     A = A.concat(outLines(lastOut));
   }
-  A.push("─────────────", "Powered by PRERAK MULTIPURPOSE PVT LTD · Hetauda");
+  A.push("─────────────", SHARE_FOOT());
   return A.join("\n");
 }
 function outLines(out){
@@ -4822,7 +4830,7 @@ function patroDayText(){
   D.ev.forEach(function(h){ var k = evKind(h[2]); A.push(k[0] + " " + L(h[3], h[4]) + " — " + k[1]); });
   if(a.wd === 6) A.push(L("शनिबार — साप्ताहिक बिदा","Saturday — weekly holiday"));
   var g = goodTimes(patroV(a)); if(g.length) A.push("✓ " + L("शुभ समय (","Good times (") + L(VLOC[VD.loc][0], VLOC[VD.loc][1]) + "): " + g.join(", "));
-  A.push("─────────────", "Powered by PRERAK MULTIPURPOSE PVT LTD · Hetauda");
+  A.push("─────────────", SHARE_FOOT());
   return A.join("\n");
 }
 toolEl.addEventListener("click", function(e){   /* शुभ साइत: a day → that day in the पात्रो */
