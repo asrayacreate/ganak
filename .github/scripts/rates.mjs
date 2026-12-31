@@ -10,9 +10,18 @@ const out = { v: 1, metal: old.metal || null, fx: old.fx || null };
 const NPT = d => new Date(d.getTime() + 345 * 60000).toISOString().slice(0, 10);
 const today = NPT(new Date());
 const get = async (u, kind) => {
-  const r = await fetch(u, { signal: AbortSignal.timeout(30000), headers: { "user-agent": "ganak-rates/1.0" } });
-  if (!r.ok) throw new Error(u + " → " + r.status);
-  return kind === "json" ? r.json() : r.text();
+  for (let n = 1; ; n++) {   /* the bank's server drops a connection now and then: up to five tries, a little further apart each time */
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(25000), headers: { "user-agent": "ganak-rates/1.0" } });
+      if (!r.ok) throw new Error("status " + r.status);
+      return kind === "json" ? await r.json() : await r.text();
+    } catch (e) {
+      const why = new URL(u).host + ": " + e.message + (e.cause && e.cause.code ? " " + e.cause.code : "");
+      if (n === 5) throw new Error(why);
+      console.log("try " + n + " failed, " + why);
+      await new Promise(done => setTimeout(done, n * 8000));
+    }
+  }
 };
 const within = (x, lo, hi) => Number.isFinite(x) && x >= lo && x <= hi;
 /* a jump of more than 15% against the last good value from within the last 10 days is a mistake at the source, not a market move */
