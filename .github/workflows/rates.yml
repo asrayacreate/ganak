@@ -1,0 +1,40 @@
+name: rates
+# Today's gold/silver and currency rates for the app → rates.json on the "rates" branch (never on main,
+# so the live site is not touched and no app build starts). On any other branch: a dry run that only prints.
+on:
+  schedule:
+    - cron: "20 18 * * *"   # 00:05 Nepal: NRB's new day
+    - cron: "25 5 * * *"    # 11:10 Nepal: after the morning gold rate
+    - cron: "15 8 * * *"    # 14:00 Nepal: second look
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/rates.yml", ".github/scripts/rates.mjs"]
+permissions:
+  contents: write
+concurrency: rates
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Last good rates
+        run: |
+          mkdir -p "$RUNNER_TEMP/r"
+          if git fetch -q --depth=1 origin rates; then git show FETCH_HEAD:rates.json > "$RUNNER_TEMP/r/rates.json"; fi
+      - name: Fetch and check
+        env: { SHOW: "1" }
+        run: node .github/scripts/rates.mjs "$RUNNER_TEMP/r/rates.json"
+      - name: Save on the rates branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd "$RUNNER_TEMP/r"
+          if git -C "$GITHUB_WORKSPACE" show FETCH_HEAD:rates.json 2>/dev/null | cmp -s - rates.json; then echo "no change"; exit 0; fi
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w "$RUNNER_TEMP/r/rates.json")
+          tree=$(printf '100644 blob %s\trates.json\n' "$blob" | git mktree)
+          parent=""; if git ls-remote --exit-code origin refs/heads/rates >/dev/null; then parent="-p $(git rev-parse FETCH_HEAD)"; fi
+          commit=$(git commit-tree "$tree" $parent -m "rates $(date -u +%F)")
+          git push origin "$commit:refs/heads/rates"
