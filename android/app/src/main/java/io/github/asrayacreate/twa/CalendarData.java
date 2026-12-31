@@ -141,12 +141,16 @@ final class CalendarData {
     {2083,9,9},
     {2083,9,10},
     {2083,9,15},
+    {2083,9,27},
     {2083,10,1},
     {2083,10,16},
     {2083,10,24},
     {2083,10,28},
+    {2083,11,7},
     {2083,11,22},
+    {2083,11,24},
     {2083,11,25},
+    {2083,12,7},
     {2083,12,8},
     {2083,12,23}
   };
@@ -186,12 +190,16 @@ final class CalendarData {
     {"h", "उधौली पर्व · योमरी पुन्ही", "Udhauli · Yomari Punhi"},
     {"h", "क्रिसमस", "Christmas"},
     {"h", "तमु ल्होसार", "Tamu Lhosar"},
+    {"h", "पृथ्वी जयन्ती · राष्ट्रिय एकता दिवस", "Prithvi Jayanti · National Unity Day"},
     {"h", "माघे संक्रान्ति", "Maghe Sankranti"},
     {"h", "शहीद दिवस", "Martyrs' Day"},
     {"h", "सोनाम ल्होसार", "Sonam Lhosar"},
     {"f", "सरस्वती पूजा (शैक्षिक संस्था)", "Saraswati Puja (schools)"},
+    {"h", "प्रजातन्त्र दिवस", "Democracy Day"},
     {"h", "महाशिवरात्रि", "Maha Shivaratri"},
+    {"f", "अन्तर्राष्ट्रिय महिला दिवस (महिला कर्मचारी)", "International Women's Day (women employees)"},
     {"h", "ग्याल्पो ल्होसार", "Gyalpo Lhosar"},
+    {"h", "फागु पूर्णिमा (पहाड)", "Fagu Purnima (hills)"},
     {"h", "फागु पूर्णिमा (तराई)", "Fagu Purnima (Terai)"},
     {"v", "घोडेजात्रा (उपत्यका)", "Ghode Jatra (valley)"}
   };
