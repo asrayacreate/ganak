@@ -52,7 +52,10 @@ try {
   if (!within(gold, 80000, 900000) || !within(silver, 800, 30000)) throw new Error("gold " + gold + ", silver " + silver);
   if (!/^20\d\d-/.test(date) || date > today) throw new Error("gold date " + date);
   if (out.metal && recent(out.metal.date) && (jump(gold, out.metal.gold) || jump(silver, out.metal.silver))) throw new Error("gold/silver jumped: " + JSON.stringify(out.metal) + " → " + gold + "/" + silver);
-  if (!out.metal || date >= out.metal.date) out.metal = { date, gold, silver };
+  /* the feed opens each day with yesterday's price under today's date; until the new rate is out (about 11:00 Nepal) an unchanged price keeps its own date */
+  const early = new Date().getUTCHours() * 60 + new Date().getUTCMinutes() < 315, same = out.metal && gold === out.metal.gold && silver === out.metal.silver;
+  if (date === today && early && same) console.log("gold/silver: no new rate yet today, keeping " + out.metal.date);
+  else if (!out.metal || date >= out.metal.date) out.metal = { date, gold, silver };
 } catch (e) { bad++; console.log("::warning::" + e.message); }
 writeFileSync(file, JSON.stringify(out) + "\n");
 console.log(JSON.stringify(out));
