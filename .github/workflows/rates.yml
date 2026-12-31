@@ -4,8 +4,7 @@ name: rates
 on:
   schedule:
     - cron: "20 18 * * *"   # 00:05 Nepal: NRB's new day
-    - cron: "25 5 * * *"    # 11:10 Nepal: after the morning gold rate
-    - cron: "15 8 * * *"    # 14:00 Nepal: second look
+    - cron: "17,47 5-9 * * *"   # 11:02 to 15:32 Nepal, every half hour: the gold rate comes out about 11, and GitHub can skip or delay a run
   workflow_dispatch:
   push:
     paths: [".github/workflows/rates.yml", ".github/scripts/rates.mjs"]
