@@ -1346,9 +1346,74 @@ body[data-theme="dark"] .row.big .rv{background:linear-gradient(transparent 72%,
 @media(max-width:360px){.sticky .sv{font-size:21px}.loom .t-nm{font-size:32px}.bhau-g .bv{font-size:26px}}
 .f select{padding-right:27px;text-overflow:ellipsis}
 @media(max-width:374px){.brandrow .logo-np{font-size:17px}.brandrow .logo{font-size:20px}.brandrow .gring{width:29px;height:29px}.brandrow .langsw button{min-width:38px;padding:7px 7px}}
+/* ================= v11.5 — the ग stands out of the logo in 3D, and the left menu ================= */
+/* logo: a flat coin, and in front of it a solid ग. The letter is drawn (knobbed left stroke, open gap, full right stem, one headline) so it reads
+   as ग at 36px; five thin layers give it thickness. It leans a little, comes out and goes back, never turning so far that it stops reading. */
+.gring,.brandrow.spin .gring{width:38px;height:38px;font-size:38px;animation:none;transform-style:preserve-3d;perspective:4em}
+.gring::after{animation:none;box-shadow:none}
+.gring .gd{transform:translateZ(.6px);position:absolute;inset:.075em;border-radius:50%;background:radial-gradient(circle at 50% 78%,#0B070E 0 26%,#2A1F31 64%)}
+.gring .gg{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(.22em) rotateY(-11deg) rotateX(4deg);animation:gOut 6.5s cubic-bezier(.4,0,.2,1) infinite}
+.gring .gg svg{position:absolute;left:17%;top:17%;width:66%;height:66%;display:block;overflow:visible;stroke:none;fill:#8A5A00;color:#8A5A00}
+.gring .gg svg:nth-child(1){transform:translateZ(-.1em);fill:#6E4700;color:#6E4700}.gring .gg svg:nth-child(2){transform:translateZ(-.075em)}.gring .gg svg:nth-child(3){transform:translateZ(-.05em)}
+.gring .gg svg:nth-child(4){transform:translateZ(-.025em);fill:#A06A00;color:#A06A00}.gring .gg svg:nth-child(5){fill:#FFC72C;color:#FFC72C}
+@keyframes gOut{0%,30%,100%{transform:translateZ(.22em) rotateY(-11deg) rotateX(4deg)}
+  44%{transform:translateZ(.12em) rotateY(4deg)}56%{transform:translateZ(1.15em) rotateY(15deg) rotateX(-4deg)}
+  72%{transform:translateZ(1em) rotateY(-15deg) rotateX(3deg)}86%{transform:translateZ(.22em) rotateY(5deg)}}
+.brandrow.spin .gg{animation:gTurn .95s cubic-bezier(.3,1.2,.4,1)}
+@keyframes gTurn{0%,100%{transform:translateZ(.22em) rotateY(-11deg) rotateX(4deg)}30%{transform:translateZ(1.4em) rotateY(18deg) rotateX(-6deg)}65%{transform:translateZ(1.1em) rotateY(-18deg)}}
+@media(max-width:374px){.gring,.brandrow.spin .gring,.brandrow .gring{width:34px;height:34px;font-size:34px}}
+/* menu */
+#side,body[data-theme="dark"] #side{background:#1B1420;width:308px;max-width:88vw;overflow-x:hidden;overscroll-behavior:contain}
+/* on a computer the menu stands beside the page: above the result bar, so Settings and Reminders stay in reach */
+@media(min-width:760px){#side,body[data-theme="dark"] #side{width:280px;flex-basis:280px;max-width:none;z-index:31}#side .mgrp-h b{font-size:21px}#side .mgrp-h{gap:10px;padding-right:32px}#side .mgrp-h::after{right:13px}}
+#side .side-ruler{display:none}
+#side .side-brand{padding:20px 16px 16px;flex:0 0 auto}
+#side .brandrow{gap:12px}
+#side .gring,#side .brandrow.spin .gring{width:56px;height:56px;font-size:56px}
+#side .logo{font-size:29px;line-height:1}#side .brandrow .logo-np{font-size:26px;display:block}
+#side .tagline{color:#B9AEC2;font-size:12.5px;margin-top:9px}
+#side .side-nav{padding:0 12px 16px;flex:1 0 auto}
+#side svg.scn{stroke:none;flex:0 0 auto}
+.mgrp-home{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:9px 12px 9px 10px;border:0;border-radius:14px;background:#FFF3D1;color:#1B1420;text-align:left;font-family:var(--fs);cursor:pointer;position:relative}
+.mgrp-home svg.scn{width:68px;height:51px}
+.mgrp-home b,.mgrp-h b{display:block;font-family:var(--fd);font-weight:700;font-size:25px;line-height:1.1}
+.mgrp-h b{font-size:23px}
+.mgrp-home small,.mgrp-h small{display:block;font-size:12px;font-weight:600;line-height:1.35;margin-top:2px}
+.mgrp-home small{color:#5E5164}
+.mgrp-home.on{background:#F9B90A}.mgrp-home.on small{color:#4B3A00}
+.mgrp{margin:0 0 10px;border-radius:14px;overflow:hidden;background:var(--sb)}
+.mgrp.cat-con{--sh:#C2203A;--sb:#3B1322}.mgrp.cat-np{--sh:#0B7A57;--sb:#0E2F27}.mgrp.cat-fin{--sh:#3A4DC4;--sb:#1C2354}.mgrp.cat-util{--sh:#8A4B12;--sb:#38220F}
+.mgrp-h{position:relative;display:flex;align-items:center;width:100%;min-height:66px;padding:9px 38px 9px 10px;gap:12px;border:0;border-radius:0;background:var(--sh);color:#fff;text-align:left;font-family:var(--fs);cursor:pointer}
+.mgrp-h small{color:rgba(255,255,255,.86)}
+.mgrp-p{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:62px;height:48px;border-radius:10px;background:var(--pc)}
+.mgrp-p svg.scn{width:56px;height:42px}
+.mgrp-h::after{content:"";position:absolute;right:17px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .25s}
+.mgrp-h[aria-expanded="true"]::after{transform:translateY(5px) rotate(225deg)}
+.mgrp-l{padding:6px}
+#side .mgrp-l .sn-item{gap:11px;min-height:48px;padding:5px 8px 5px 5px;border-radius:10px;color:#fff;font-size:15px;font-weight:600;line-height:1.3;background:none;box-shadow:none;transition:background .15s,transform .15s}
+#side .mgrp-l .sn-item:active{background:rgba(255,255,255,.14);transform:translateX(5px)}
+@media(hover:hover){#side .mgrp-l .sn-item:hover{background:rgba(255,255,255,.1)}}
+.sn-p{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:50px;height:39px;border-radius:9px;background:var(--pc)}
+#side .sn-p svg.scn{width:45px;height:34px}
+#side .mgrp-l .sn-item.on{background:#F9B90A;color:#1B1420}
+#side .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-top:1px solid #3A3042;background:#1B1420;position:sticky;bottom:0;z-index:2}
+#side .side-foot .sn-item{justify-content:center;gap:7px;min-height:46px;padding:6px;border-radius:10px;background:#33283B;color:#fff;font-size:13.5px;box-shadow:none}
+#side .side-foot .sn-item svg{stroke:#F5B301}
+#side .side-foot .snb{margin-left:0}
+#side button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+/* opening: home and the four groups swing in one after another; a group's tools slide in */
+@media(max-width:759px){
+  body.sideopen .side-nav{perspective:900px}
+  body.sideopen .mgrp-home,body.sideopen .mgrp{transform-origin:0 50%;animation:mgIn .5s calc(var(--i)*60ms) cubic-bezier(.2,.9,.3,1.1) both}
+  body:not(.sideopen) #side .gg{animation:none}
+}
+@keyframes mgIn{from{transform:rotateY(-55deg) translateX(-36px);opacity:0}}
+.mgrp-l.go .sn-item{animation:snIn .34s calc(var(--n)*28ms) cubic-bezier(.2,.8,.3,1) both}
+@keyframes snIn{from{transform:translateX(-26px);opacity:0}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gaP" viewBox="0 0 100 100"><path d="M7 10h86a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H84V90a2 2 0 0 1-2 2H69a2 2 0 0 1-2-2V26H50V49c0 16-9 26-22 26C17.500 75 10 68 10 59.500S16.500 45 25 45c3.500 0 6.500 1 9 2.700V26H7a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/></symbol></svg>
 <div class="shell">
 <aside id="side" aria-label="Menu"></aside>
 <div class="wrap">
@@ -1356,7 +1421,7 @@ body[data-theme="dark"] .row.big .rv{background:linear-gradient(transparent 72%,
     <button class="hdr-back" id="back">← पछाडि</button>
     <div class="brandrow">
       <button class="hdr-menu" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F5B301" stroke-width="2" stroke-linecap="round"><path d="M3.5 6h17M3.5 12h17M3.5 18h11"/></svg></button>
-      <span class="gring" aria-hidden="true"><i>ग</i><i class="gb">G</i></span>
+      <span class="gring" aria-hidden="true"><span class="gd"></span><span class="gg"><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg></span></span>
       <span class="logo">GANA<b>K</b></span>
       <span class="logo-np">गणक</span>
       <div class="langsw" id="lang" role="group" aria-label="Language">
@@ -4188,7 +4253,7 @@ function brandHtml(){
     + ' · <a href="tel:9855069733" onclick="try{gtag(\'event\',\'call_click\')}catch(e){}" style="color:inherit;text-decoration:none">📞 9855069733</a></div></div>';
 }
 function footHtml(){
-  return '<footer>Ganak v11.4 · '+TOOLS.length+' '+S(UI.ntool)+' · '+S(UI.offline)
+  return '<footer>Ganak v11.5 · '+TOOLS.length+' '+S(UI.ntool)+' · '+S(UI.offline)
     + '<br>© 2026 PRERAK MULTIPURPOSE PVT LTD · Hetauda</footer>';
 }
 
@@ -4591,7 +4656,7 @@ function playCards(){
   playWake();
 }
 window.addEventListener("scroll", playWake, {passive:true});
-document.addEventListener("pointerdown", function(e){ playWake(); playScene(e.target.closest && e.target.closest(".tcard,.tpatch")); }, {passive:true});
+document.addEventListener("pointerdown", function(e){ playWake(); playScene(e.target.closest && e.target.closest(".tcard,.tpatch,.mgrp-l .sn-item,.mgrp-home")); }, {passive:true});
 function cardHtml(t){
   return '<button class="tcard cat-'+t.cat+PTINT[t.id]+'" data-id="'+t.id+'">'
     + (t.neu ? '<span class="neu">'+S(UI.neu)+'</span>' : (t.star ? '<span class="star" title="PRERAK">★</span>' : ''))
@@ -5098,7 +5163,7 @@ function logoSpin(e){
 }
 document.addEventListener("click", logoSpin);
 document.addEventListener("pointerover", logoSpin);
-document.addEventListener("animationend", function(e){ if(e.animationName === "coinspin"){ var r = e.target.closest(".brandrow"); if(r) r.classList.remove("spin"); } });
+document.addEventListener("animationend", function(e){ if(e.animationName === "gTurn"){ var r = e.target.closest(".brandrow"); if(r) r.classList.remove("spin"); } });
 
 /* ---- पात्रो: tappable dates + a day banner at the top ("आज" or the tapped date) ---- */
 var PSEL = null, PGO = null;   /* tapped date {y,m,d}; null = today. PGO: the date to open the पात्रो on next */
@@ -6932,24 +6997,42 @@ function saveRem(){ try{localStorage.setItem("ganak_rem",JSON.stringify(REM));}c
 function setBg(b){ BG=b; try{localStorage.setItem("ganak_bg",b);}catch(e){} document.body.dataset.bg=b; renderDrawer(); }
 function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
 function dueCount(){ var t=todayISO(),c=0; REM.forEach(function(r){ if(r.d && r.d<=t) c++; }); return c; }
-var HOMEIC='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C3CDD6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>';
 var GEARIC='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C3CDD6" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.2 5.2l2 2M16.8 16.8l2 2M18.8 5.2l-2 2M7.2 16.8l-2 2"/></svg>';
 var BELLIC='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C3CDD6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4.8 1.8 5.8 1.8 5.8H4.2S6 14.3 6 9.5"/><path d="M10.5 19a1.7 1.7 0 0 0 3 0"/></svg>';
+/* ---- v11.5 the left menu: गृहपृष्ठ, then four groups that open one at a time. A group's rows are only built when it is open,
+   so the menu stays light with all the tools in it. ---- */
+var HOMESC='<svg class="scn" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 43h56" class="l"/><g class="spin"><circle cx="53" cy="11" r="4.500" class="r"/><path d="M53 3v2M53 17v2M45 11h2M59 11h2" class="lr"/></g><rect x="15" y="23" width="32" height="20" class="w ol rise"/><rect x="21" y="29" width="7" height="7" class="s pop d3"/><rect x="33" y="29" width="8" height="14" class="o rise d2"/><path d="M8 25L31 7l23 18z" class="g ol drop d1"/></svg>';
+var SGO=null, SG_LEAD={con:"brick",np:"jagga",fin:"interest",util:"weight"};
+function gLogo(){ return '<span class="gring" aria-hidden="true"><span class="gd"></span><span class="gg"><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg><svg viewBox="0 0 100 100"><use href="#gaP"/></svg></span></span>'; }
+function sgRows(c, go){
+  var n=0;
+  return '<div class="mgrp-l'+(go?' go':'')+'" id="mgrp-'+c+'">'+TOOLS.filter(function(t){ return t.cat===c; }).map(function(t){
+    return '<button class="sn-item'+(cur&&cur.id===t.id?' on':'')+'" data-id="'+t.id+'"'+(cur&&cur.id===t.id?' aria-current="page"':'')+' style="--n:'+Math.min(n++,11)+'"><span class="sn-p cat-'+c+PTINT[t.id]+'">'+(sceneHtml(t.id)||icHtml(t))+'</span><span>'+esc(S(t.nm))+'</span></button>'; }).join("")+'</div>';
+}
 function sideHtml(){
-  var h='<div class="side-brand"><div class="brandrow"><span class="gring" aria-hidden="true"><i>ग</i><i class="gb">G</i></span><span class="logo">GANA<b>K</b></span><span class="logo-np">गणक</span></div>'
-    +'<div class="tagline">'+esc(S(UI.tag))+'</div></div><div class="side-ruler"></div><nav class="side-nav">';
-  h+='<button class="sn-item'+(cur?'':' on')+'" data-act="home">'+HOMEIC+'<span>'+L("गृहपृष्ठ — सबै tools","Home — all tools")+'</span></button>';
+  var open=SGO===null ? (cur?cur.cat:"con") : SGO, i=1;
+  var h='<div class="side-brand"><div class="brandrow">'+gLogo()+'<span class="logo">GANA<b>K</b></span><span class="logo-np">गणक</span></div>'
+    +'<div class="tagline">'+esc(S(UI.tag))+'</div></div><nav class="side-nav">'
+    +'<button class="mgrp-home'+(cur?'':' on')+'" data-act="home" style="--i:0"'+(cur?'':' aria-current="page"')+'>'+HOMESC+'<span><b>'+L("गृहपृष्ठ","Home")+'</b><small>'+L("सबै "+npd(TOOLS.length)+" हिसाब एकै ठाउँ","All "+TOOLS.length+" tools in one place")+'</small></span></button>';
   ["con","np","fin","util"].forEach(function(c){
-    h+='<div class="sn-cat">'+esc(S(CATNAME[c]))+'</div>';
-    TOOLS.forEach(function(t){ if(t.cat!==c) return;
-      h+='<button class="sn-item'+(cur&&cur.id===t.id?' on':'')+'" data-id="'+t.id+'">'+icHtml(t)+'<span>'+esc(S(t.nm))+'</span></button>';
-    });
+    var k=TOOLS.filter(function(t){ return t.cat===c; }).length;
+    h+='<div class="mgrp cat-'+c+'" style="--i:'+(i++)+'"><button class="mgrp-h" data-sg="'+c+'" aria-expanded="'+(open===c)+'" aria-controls="mgrp-'+c+'"><span class="mgrp-p">'+sceneHtml(SG_LEAD[c])+'</span><span><b>'+esc(S(CATNAME[c]))+'</b><small>'+L(npd(k)+" वटा हिसाब",k+" tools")+'</small></span></button>'
+      +(open===c ? sgRows(c) : '')+'</div>';
   });
   var dc=dueCount();
-  h+='</nav><div class="side-foot">'
-    +'<button class="sn-item" data-act="set">'+GEARIC+'<span>'+L("सेटिङ · प्रोफाइल","Settings · Profile")+'</span></button>'
+  return h+'</nav><div class="side-foot"><button class="sn-item" data-act="set">'+GEARIC+'<span>'+L("सेटिङ","Settings")+'</span></button>'
     +'<button class="sn-item" data-act="rem">'+BELLIC+'<span>'+L("रिमाइन्डर","Reminders")+'</span>'+(dc?'<span class="snb">'+dc+'</span>':'')+'</button></div>';
-  return h;
+}
+function sgToggle(b){
+  var c=b.dataset.sg, side=document.getElementById("side"), was=b.getAttribute("aria-expanded")==="true";
+  [].forEach.call(side.querySelectorAll(".mgrp-l"),function(x){ x.parentNode.removeChild(x); });
+  [].forEach.call(side.querySelectorAll(".mgrp-h"),function(x){ x.setAttribute("aria-expanded","false"); });
+  SGO=was ? "" : c;
+  if(was) return;
+  b.setAttribute("aria-expanded","true"); b.insertAdjacentHTML("afterend",sgRows(c,true)); playScene(b);
+  /* the group above may just have closed: keep the tapped title in sight */
+  var top=b.getBoundingClientRect().top-side.getBoundingClientRect().top;
+  if(top<0 || top>side.clientHeight*.45) side.scrollTop+=top-12;
 }
 function renderSide(){
   if(typeof ntFill==="function") ntFill();
@@ -7090,7 +7173,7 @@ function closeDrawer(){
   DR_FROM=null;
 }
 var _v2open=openTool, _v2close=closeTool, _v2apply=applyLang, _v2share=shareText;
-openTool=function(id){ _v2open(id); document.body.dataset.cat=(cur?cur.cat:""); renderSide(); };
+openTool=function(id){ _v2open(id); document.body.dataset.cat=(cur?cur.cat:""); if(SGO!==null && cur) SGO=null; renderSide(); };
 closeTool=function(){ _v2close(); document.body.dataset.cat=""; renderSide(); };
 applyLang=function(){ _v2apply(); renderSide(); renderDrawer(); };
 shareText=function(){
@@ -7098,7 +7181,11 @@ shareText=function(){
   if(PROF.name) ex.push(PROF.name); if(PROF.biz) ex.push(PROF.biz); if(PROF.ph) ex.push("📞 "+PROF.ph);
   return ex.length ? s+"\n👤 "+ex.join(" · ") : s;
 };
-function openSide(){ document.body.classList.add("sideopen"); document.getElementById("scrim").classList.add("on"); }
+function openSide(){
+  if(SGO!==null){ SGO=null; renderSide(); }   /* opens on the group you are in */
+  var sd=document.getElementById("side"); sd.scrollTop=0; var on=sd.querySelector(".mgrp-l .on"); if(on) sd.scrollTop=Math.max(0,on.offsetTop-sd.clientHeight/2);
+  setTimeout(function(){ [].forEach.call(sd.querySelectorAll(".mgrp-home,.mgrp-h"),function(b,n){ setTimeout(function(){ playScene(b); },n*140); }); },260);
+  document.body.classList.add("sideopen"); document.getElementById("scrim").classList.add("on"); }
 function closeSide(){
   document.body.classList.remove("sideopen");
   if(!document.getElementById("drawer").classList.contains("on")) document.getElementById("scrim").classList.remove("on");
@@ -7118,7 +7205,8 @@ document.addEventListener("keydown",function(e){
   }
 },true);
 document.getElementById("side").addEventListener("click",function(e){
-  var b=e.target.closest(".sn-item"); if(!b) return;
+  var g=e.target.closest(".mgrp-h"); if(g){ sgToggle(g); return; }
+  var b=e.target.closest(".sn-item,.mgrp-home"); if(!b) return;
   closeSide();
   if(b.dataset.id){ openedInApp=true; location.hash="#"+b.dataset.id; return; }
   if(b.dataset.act==="home"){
