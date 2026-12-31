@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ganak — नेपाली हिसाब Tools | PRERAK MULTIPURPOSE</title>
 <meta name="description" content="Ganak — निर्माण, जग्गा, मिति र पैसाको हिसाब गर्ने नेपाली free app। Powered by PRERAK MULTIPURPOSE, Hetauda.">
-<meta name="theme-color" content="#2E3A5C">
+<meta name="theme-color" content="#1B1420">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ganak">
 <meta property="og:title" content="Ganak — नेपाली हिसाब: निर्माण, जग्गा, सुन, EMI, पात्रो">
@@ -15,12 +15,13 @@
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.json">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0Y7NMT31NK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-0Y7NMT31NK');
+  /* count only the real app, not test copies on other addresses */
+  if(location.hostname === "asrayacreate.github.io"){ (function(){ var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-0Y7NMT31NK"; document.head.appendChild(g); })(); }
 </script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33,6 +34,7 @@
      Google Fonts stylesheet kept the screen blank until it timed out. media="print" loads it without
      blocking; onload switches it on (the logo swaps in its stencil letters when they arrive). -->
 <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&text=GANAK&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&text=GANAK&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
@@ -1152,6 +1154,156 @@ body[data-theme="dark"] .vsv.s{color:#86EFAC}body[data-theme="dark"] .vsv.a{colo
 #vdMu{font-size:17px;font-weight:800;color:var(--ink)}
 @media print{.slip{box-shadow:none;border:1.5px solid #000;background:#fff}.slip::before,.slip::after,.slip .note::after,g-rw,.vghost{display:none}
   #out,.vin-r,.vin-l{animation:none}}
+/* ================= v11.4 "ढाका" — Ganak on Nepali Dhaka cloth. Every tool has its own woven strip, drawn from its id
+   (see WV below: tiny canvases, no image files); the cloth on Home weaves itself. Nothing here touches a calculation. ================= */
+:root{--fd:"Khand",var(--fs);
+  --ink:#1B1420;--ink2:#443B4A;--mute:#6A6170;--paper:#F2F3F6;--card:#FFFFFF;--line:#DADCE3;--line2:#E8E9EE;--grid:rgba(27,20,32,.028);
+  --k-con:#B5122F;--k-np:#0B6B4C;--k-fin:#27348F;--k-util:#2B2530;
+  --c-con:#B5122F;--c-np:#0B6B4C;--c-fin:#27348F;--c-util:#2B2530;--fin:#27348F;
+  --g-hdr:#1B1420;--glass:#1B1420;--g-con:#B5122F;--g-np:#0B6B4C;--g-fin:#27348F;--g-util:#2B2530;--g-amb:#F5B301;
+  --ol:rgba(27,20,32,.12);--ol2:rgba(27,20,32,.22);--m1:none;--m2:none;--pp:#FFFFFF}
+body[data-bg="auto"],body[data-bg="grid"],body[data-bg="auto"][data-cat]{--paper:#F2F3F6;--grid:rgba(27,20,32,.028);--line:#DADCE3;--line2:#E8E9EE}
+body[data-bg="auto"] .wrap,body[data-bg="grid"] .wrap{background-size:4px 4px}   /* plain cotton, not graph paper */
+body[data-theme="dark"],body[data-theme="dark"][data-bg],body[data-theme="dark"][data-bg][data-cat]{--ink:#F1EDF4;--ink2:#CFC7D6;--mute:#A096A9;--paper:#120D16;--card:#1E1724;--line:#3A3042;--line2:#2C2433;--grid:rgba(255,255,255,.022);
+  --c-con:#FF8B9C;--c-np:#63D6A9;--c-fin:#A5B1FF;--c-util:#CFC7D6;--ol:rgba(255,255,255,.12);--ol2:rgba(255,255,255,.2);--pp:#F4F1EA}
+.wv{background-image:var(--w);background-size:auto 100%;background-repeat:repeat-x;background-color:var(--k,#2B2530);image-rendering:pixelated}
+.cat-con,[data-k="con"]{--k:var(--k-con)}.cat-np,[data-k="np"]{--k:var(--k-np)}.cat-fin,[data-k="fin"]{--k:var(--k-fin)}.cat-util,[data-k="util"]{--k:var(--k-util)}
+[data-k="con"]{--kc:var(--c-con)}[data-k="np"]{--kc:var(--c-np)}[data-k="fin"]{--kc:var(--c-fin)}[data-k="util"]{--kc:var(--c-util)}
+/* header: flat ink, a woven hem where the ruler was */
+header,body[data-theme="dark"] header{background:#1B1420;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:12px 16px 9px}
+#side,.dr-h,body[data-theme="dark"] #side,body[data-theme="dark"] .dr-h{background:#1B1420}
+.ruler,.side-ruler{height:12px;border:0;background:#B5122F var(--w-hem) 0 0/auto 12px repeat-x;image-rendering:pixelated}
+.gring::after{background:conic-gradient(#F5B301 0 25%,#B5122F 0 50%,#F5B301 0 75%,#0B6B4C 0);box-shadow:none}
+.gring i{background:#1B1420;box-shadow:none}
+.brandrow .logo-np{animation:none;text-shadow:none;transform:none;font-family:var(--fd);font-size:21px;line-height:1}
+.langsw button.on,.chip[aria-pressed="true"],body[data-theme="dark"] .chip[aria-pressed="true"]{box-shadow:none}
+.rembtn,.ex button,.instb,body[data-theme="dark"] .rembtn,body[data-theme="dark"] .ex button{box-shadow:none;border-radius:6px}
+/* the loom */
+.loom{position:relative;margin:-2px -14px 0;background:#1B1420;color:#fff;overflow:hidden}
+.loom-c{position:relative;height:132px;cursor:pointer;background:#1B1420;overflow:hidden}
+.loom-c canvas{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
+.loom-s{position:absolute;left:0;top:0;width:46px;height:12px;margin:-3px 0 0 -23px;border-radius:50%/60%;background:linear-gradient(90deg,#8A5A24,#E3B06B 45%,#8A5A24);box-shadow:0 0 0 1px rgba(27,20,32,.55),0 3px 5px rgba(0,0,0,.45);opacity:0;transition:opacity .4s;pointer-events:none;will-change:transform}
+.loom-s::after{content:"";position:absolute;left:12px;right:12px;top:4px;height:4px;border-radius:2px;background:#F5B301}
+.loom.on .loom-s{opacity:1}
+.loom-b{padding:13px 16px 17px}
+.loom .t-nm{font-family:var(--fd);font-weight:700;font-size:35px;line-height:1.08;letter-spacing:0;color:#fff;margin:5px 0 0}
+.loom .htime{margin:0;color:#DDD5E3}.loom .htime .htc{color:#F5B301;font-family:var(--fs);font-weight:700;letter-spacing:0}.loom .htime .htd{color:#B9AEC2;font-size:12.5px}
+.loom .hte{animation:none}
+.loom .instb{border-radius:6px;margin-top:11px}
+.loom .hnotice{top:auto;bottom:14px;right:12px;background:#33283B;border-color:#F5B301;border-radius:6px;animation:none}
+#home.pad{padding-top:0}
+@media(min-width:760px){.loom{margin:0;border-radius:10px}#home.pad{padding-top:24px}}
+#home .search{margin-top:14px;border-radius:8px;border:2px solid var(--ink);padding:12px 14px;box-shadow:none}
+body[data-theme="dark"] #home .search{border-color:#6A5C75}
+.f input,.f select,.f textarea,.pfin,.vlab{border-radius:7px;border:1.5px solid var(--ol2)}
+.chip{border-radius:6px;font-size:14px;padding:7px 14px}
+.chip[data-c="con"][aria-pressed="true"]{background:var(--k-con);color:#fff}.chip[data-c="np"][aria-pressed="true"]{background:var(--k-np);color:#fff}
+.chip[data-c="fin"][aria-pressed="true"]{background:var(--k-fin);color:#fff}.chip[data-c="util"][aria-pressed="true"]{background:var(--k-util);color:#fff}
+body[data-theme="dark"] .chip[data-c="con"][aria-pressed="true"]{background:var(--k-con);color:#fff}body[data-theme="dark"] .chip[data-c="np"][aria-pressed="true"]{background:var(--k-np);color:#fff}
+body[data-theme="dark"] .chip[data-c="fin"][aria-pressed="true"]{background:#3A49B8;color:#fff}body[data-theme="dark"] .chip[data-c="util"][aria-pressed="true"]{background:#6A5C75;color:#fff}
+/* आजको भाउ: today's rates */
+.bhau{margin:14px 0 13px;border:2px solid var(--ink);border-radius:10px;background:var(--card);overflow:hidden}
+body[data-theme="dark"] .bhau{border-color:#4A3E54}
+.bhau-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 13px 0}
+.bhau-h b{font-family:var(--fd);font-size:23px;line-height:1.2;font-weight:700}
+.bhau-h span{font-size:12px;color:var(--mute);font-weight:600;text-align:right}
+.bhau-h span.old{color:#A64B00}body[data-theme="dark"] .bhau-h span.old{color:#FFB27A}
+.bhau-g{display:grid;grid-template-columns:1fr 1fr}
+.bhau-g button{display:block;min-width:0;padding:8px 13px 10px;border:0;border-top:1px solid var(--ol);background:none;color:var(--ink);font-family:var(--fs);text-align:left;cursor:pointer;position:relative}
+.bhau-g button:nth-child(odd){border-right:1px solid var(--ol)}
+.bhau-g button:nth-child(-n+2){border-top:0}
+.bhau-g em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.35}
+.bhau-g .bv{display:block;font-family:var(--fd);font-weight:700;font-size:29px;line-height:1.1;margin-top:1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bhau-g .bv i{display:inline-block;font-style:normal}
+.bhau-g .bv .rs{font-size:18px;margin-right:4px;color:var(--mute)}
+.bhau-s{padding:7px 13px 9px;border-top:1px solid var(--ol);font-size:11.5px;line-height:1.45;color:var(--mute)}
+.bhau-s a{color:inherit}
+.bhau.go .bv i{animation:dRoll .5s calc(var(--i)*34ms) cubic-bezier(.2,.9,.25,1) both}
+@keyframes dRoll{from{transform:translateY(70%);opacity:0}}
+.exrate.live{background:#E2F3EC;border-color:#0B6B4C;color:#0B5A41}body[data-theme="dark"] .exrate.live{background:#12362A;border-color:#2E8E6C;color:#A6E8CE}
+.arate{display:inline-block;margin:5px 0 0;padding:5px 10px;border:1.5px solid var(--k-np);border-radius:6px;color:var(--c-np);font-size:12.5px;font-weight:700;cursor:pointer}
+/* today + clock: flat, same frame */
+.htd-m,.tnbtn,.hclock,.bizcard,.sched,.hist,.fr-card,.wcl,.vdx{border-radius:10px;box-shadow:none}
+.ptile.sm{border-radius:6px;box-shadow:none;border:1.5px solid var(--ink)}.ptile.sm .ptm{background:var(--k-con)}
+.hclock{background:var(--card)}
+.hcl-tabs button.on{box-shadow:none}
+.ratenudge,.ex,.fxnote,.err{border-radius:8px}
+.ratenudge{margin:0 0 13px}
+/* what-can-it-do line */
+.hslide{margin:0 0 13px;padding:0;border-radius:10px;overflow:hidden}
+.hslide::before{display:none}
+.hslide .hsin{border-radius:0;background:#1B1420;padding:9px 13px 11px}
+.hslide .hsdots{display:none}
+.hslide .hsk{letter-spacing:0;text-transform:none;font-size:11.5px;color:#B9AEC2}
+.hslide .hsn{font-family:var(--fd);font-size:20px;font-weight:700;line-height:1.15}
+.hslide .hss{color:#DDD5E3;font-size:12.5px}
+/* category titles */
+.eyebrow{font-family:var(--fd);font-size:25px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--kc,var(--ink));margin:26px 0 10px;gap:12px;line-height:1.1;white-space:nowrap}
+.eyebrow::after{height:14px;background:var(--k,#2B2530) var(--w) 0 0/auto 14px repeat-x;image-rendering:pixelated}
+.eyebrow small{font-family:var(--fs);font-size:12px;font-weight:600;color:var(--mute)}
+/* tool cards = woven labels */
+.tcard,body[data-theme="dark"] .tcard{border:1px solid var(--ol2);border-radius:8px;padding:36px 11px 12px;overflow:hidden;min-height:112px;gap:3px;box-shadow:none}
+.tcard .wv{position:absolute;left:0;right:0;top:0;height:27px;transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.tcard.pre .wv{transform:scaleX(0)}
+.tcard:active .wv{transform:translateX(-18px) scaleX(1.2);transition-duration:.18s}
+.tcard .ic,.tcard.cat-con .ic,.tcard.cat-np .ic,.tcard.cat-fin .ic{position:absolute;left:9px;top:7px;width:40px;height:40px;border-radius:7px;background:var(--card);border:1.5px solid var(--k);z-index:1}
+body[data-theme="dark"] .tcard .ic{border-color:var(--card)}
+.tcard .ic svg{width:25px;height:25px}
+.tcard .nm{font-size:14.5px;line-height:1.3;margin-top:15px}
+.tcard .sb{font-size:12px;line-height:1.4}
+.tcard .neu{display:none}
+.tcard .star{top:32px;right:9px;font-size:13px;color:#B98700}
+/* tool screen */
+.thero,body[data-theme="dark"] .thero{border-radius:10px;padding:14px 112px 32px 15px;background:var(--k)!important;margin-bottom:10px}
+.thero::after{display:none}
+.thero .t-nm{font-family:var(--fd);font-weight:700;font-size:30px;line-height:1.08;letter-spacing:0}
+.thero .hkick{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:600}
+.thero .hinf{font-size:13px}
+.thero .hem{position:absolute;left:0;right:0;bottom:0;height:18px}
+.thero .tpatch{position:absolute;right:13px;top:14px;width:84px;height:84px;border-radius:8px;overflow:hidden;border:2px solid #fff;background-size:auto 28px;background-repeat:repeat}
+.thero .tpatch span{position:absolute;inset:17px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px}
+.thero .tpatch svg{width:32px;height:32px;stroke:#1B1420}
+.vin-r .hem,.vin-r .tpatch{animation:weaveIn .75s .1s cubic-bezier(.3,.7,.2,1) both}
+@keyframes weaveIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-width:350px){.thero{padding-right:15px}.thero .tpatch{display:none}}
+.ex,body[data-theme="dark"] .ex{background:var(--card);border:1px solid var(--ol2);color:var(--ink2)}
+/* result = a cloth label: woven top hem, big readable figure */
+.slip{border-radius:8px;border:1.5px solid #1B1420;padding:28px 15px 16px;margin-top:20px;background-image:none;box-shadow:none;overflow:hidden;--ink:#1B1420;--ink2:#443B4A;--mute:#645B6B;--line:#DADCE3;--line2:#E8E9EE}
+.slip::before{top:0;height:14px;transform:none;background:#B5122F var(--w) 0 0/auto 14px repeat-x;image-rendering:pixelated}
+.slip::after{display:none}
+.slip-h{font-family:var(--fs);letter-spacing:0;text-transform:none;font-size:12.5px;border-bottom:1.5px solid #1B1420}
+.row.big{border-top:1.5px solid #1B1420}
+.row.big .rv{font-size:29px;font-family:var(--fd);font-weight:700;letter-spacing:0;line-height:1.15;background:linear-gradient(transparent 72%,#F5B301 72%)}
+body[data-theme="dark"] .row.big .rv{background:linear-gradient(transparent 72%,#F5B301 72%)}
+.row.txt.big .rv{font-family:var(--fs);font-size:17px;line-height:1.7;background:none}
+.row{font-size:14.5px}.row .dots{border-bottom-color:#C9C5CF}.note{font-size:12.5px}
+.slip .note::after{display:none}
+#out{animation:none}.vin-r #out{animation:fadeUp .4s .16s var(--ease) both}
+.sticky,body[data-theme="dark"] .sticky{background:#1B1420;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:0;box-shadow:none}
+.sticky::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:#B5122F var(--w-hem) 0 0/auto 8px repeat-x;image-rendering:pixelated}
+.sticky .sbtn,.sticky .sbtn.wa{border-radius:7px;box-shadow:none}
+.sticky .sbtn.wa,.btn.wa{background:#0B7A5C}
+.brand,body[data-theme="dark"] .brand{animation:none;background:#1B1420;border-radius:10px;padding:32px 14px 30px}
+.brand::before,.brand::after{height:14px;background:#B5122F var(--w-hem) 0 0/auto 14px repeat-x;image-rendering:pixelated}
+.brand .bt,.brand .bd{color:#DDD5E3}.brand .bn{color:#F5B301}
+.disp,body[data-theme="dark"] .disp{background:#1B1420;border-radius:10px;box-shadow:none}
+.k{border-radius:8px;box-shadow:none}.k.eq,body[data-theme="dark"] .k.eq{background:#B5122F;color:#fff;box-shadow:none}
+.pban{border-radius:10px;box-shadow:none}.pban.today{background:#B5122F}
+/* प्रेरकसँग दर माग्ने */
+.quote{position:relative;margin:18px 0 0;border:2px solid var(--k-con);border-radius:10px;background:var(--card);overflow:hidden;color:var(--ink)}
+.quote .wv{height:20px;transform-origin:0 50%}
+.quote.wo .wv{animation:weaveIn 1s cubic-bezier(.3,.7,.2,1) both}
+.quote-b{padding:11px 14px 14px}
+.quote-t{font-family:var(--fd);font-weight:700;font-size:24px;line-height:1.15}
+.quote-p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:4px 0 11px}
+.quote-a{display:flex;gap:8px}
+.quote-a a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:7px;font-size:15px;font-weight:700;text-decoration:none;text-align:center;line-height:1.25;padding:6px 12px}
+.quote-a .qw{flex:1;background:#0B7A5C;color:#fff}
+.quote-a .qc{flex:0 0 auto;border:1.5px solid var(--ol2);color:var(--ink)}
+.quote-a a:active{transform:scale(.97)}
+.quote-n{font-size:12px;color:var(--mute);margin-top:9px;line-height:1.45}
+@media print{.quote,.loom,.bhau{display:none!important}.slip::before{display:none}}
+@media (prefers-reduced-motion:reduce){.tcard.pre .wv{transform:none}}
 </style>
 </head>
 <body>
@@ -1178,6 +1330,7 @@ body[data-theme="dark"] .vsv.s{color:#86EFAC}body[data-theme="dark"] .vsv.a{colo
     <div id="hhero"></div>
     <input class="search" id="q" type="search" placeholder="🔍 खोज्नुहोस् — इँटा, जग्गा, EMI…" autocomplete="off">
     <div class="chips" id="chips"></div>
+    <div id="hmid"></div>
     <div id="list"></div>
     <div id="homefoot"></div>
   </main>
@@ -3021,8 +3174,8 @@ var TOOLS = [
   kw:"currency exchange rate npr usd inr aed qar myr sar riyal dirham dollar mudra sattaa remittance मुद्रा विनिमय दर डलर रुपैयाँ रियाल दिरहम भारु सटही",
   ex:["१०० USD → NPR, वा NPR → रियाल/दिरहम",
       "100 USD → NPR, or NPR → riyal/dirham"],
-  banner:["दर अनुमानित हो — ठ्याक्कै दरका लागि बैंक/मनी एक्सचेन्ज हेर्नुहोस्। App offline चल्ने भएकाले दर आफैं अपडेट हुँदैन।",
-          "Rates are approximate — check your bank or money exchange for the exact rate. The app works offline, so rates do not update automatically."],
+  banner:["दर नेपाल राष्ट्र बैंकको खरिद दर हो, इन्टरनेट हुँदा आफैँ फेरिन्छ। बैंक वा मनी एक्सचेन्जले दिने दर अलि फरक हुन्छ।",
+          "These are Nepal Rastra Bank's buying rates and update by themselves when you are online. Your bank or money exchange will differ a little."],
   f:[ {k:"m",l:["कुन बाट?","Direction"],t:"s",d:"f2n",o:[["f2n",["विदेशी मुद्रा → NPR","Foreign currency → NPR"]],["n2f",["NPR → विदेशी मुद्रा","NPR → foreign currency"]]]},
       {k:"c",l:["मुद्रा","Currency"],t:"s",d:"USD",o:FX_OPTS},
       {k:"a",l:["रकम","Amount"],d:100,w:1},
@@ -3228,8 +3381,8 @@ var TOOLS = [
     rows.push(row(["जम्मा मूल्य","Total price"], rs(tot), "", "big"));
     rows.push(row(["प्रति ग्राम","Per gram"], rs(tot/g), "", "sub"));
     return { rows:rows,
-      note:["१ तोला = ११.६६३८ ग्राम = १६ आना = १०० लाल। Karat = २४ भागमा सुनको भाग: 22K = ९१.६७%, 18K = ७५%। बजेट २०८२/८३ ले पत्थरजडित गहनामा १३% VAT लगायो; सादा सुनको गहनामा लागेको २% विलासिता शुल्क २०८३ मा हटाइएको छ। ज्याला/जर्ती पसलअनुसार फरक — बिलमा छुट्टाछुट्टै माग्नुहोस्। दर FENEGOSIDA को दैनिक दर हेरेर Settings मा राख्नुहोस्।",
-            "1 tola = 11.6638 g = 16 aana = 100 laal. Karat = parts of gold in 24: 22K = 91.67%, 18K = 75%. Budget 2082/83 put 13% VAT on stone-studded jewellery; the 2% luxury fee on plain gold jewellery was removed in 2083. Making and jarti vary by shop — ask for them itemised on the bill. Keep the rate in Settings from FENEGOSIDA's daily rate."] };
+      note:["१ तोला = ११.६६३८ ग्राम = १६ आना = १०० लाल। Karat = २४ भागमा सुनको भाग: 22K = ९१.६७%, 18K = ७५%। बजेट २०८२/८३ ले पत्थरजडित गहनामा १३% VAT लगायो; सादा सुनको गहनामा लागेको २% विलासिता शुल्क २०८३ मा हटाइएको छ। ज्याला/जर्ती पसलअनुसार फरक — बिलमा छुट्टाछुट्टै माग्नुहोस्। सुन र चाँदीको दर महासंघ (FENEGOSIDA) को हो, PriceNepal मार्फत आफैँ फेरिन्छ। तेजाबीको दर अनुमान हो।",
+            "1 tola = 11.6638 g = 16 aana = 100 laal. Karat = parts of gold in 24: 22K = 91.67%, 18K = 75%. Budget 2082/83 put 13% VAT on stone-studded jewellery; the 2% luxury fee on plain gold jewellery was removed in 2083. Making and jarti vary by shop — ask for them itemised on the bill. The gold and silver rate is FENEGOSIDA's (via PriceNepal) and updates by itself; tejabi is an estimate."] };
   }},
 
 /* ---------------- EMI तुलना (v6.7) ---------------- */
@@ -3993,7 +4146,7 @@ function brandHtml(){
     + ' · <a href="tel:9855069733" onclick="try{gtag(\'event\',\'call_click\')}catch(e){}" style="color:inherit;text-decoration:none">📞 9855069733</a></div></div>';
 }
 function footHtml(){
-  return '<footer>Ganak v11.3 · '+TOOLS.length+' '+S(UI.ntool)+' · '+S(UI.offline)
+  return '<footer>Ganak v11.4 · '+TOOLS.length+' '+S(UI.ntool)+' · '+S(UI.offline)
     + '<br>© 2026 PRERAK MULTIPURPOSE PVT LTD · Hetauda</footer>';
 }
 
@@ -4208,8 +4361,100 @@ function icHtml(t){
   if(!inner) return t.ic;
   return '<svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
 }
+/* ================= v11.4 ढाका: woven patterns =================
+   WV.strip(seed, palette) → a small repeating Dhaka motif as a data: URL. One canvas pixel = one thread crossing; CSS scales
+   it up with image-rendering:pixelated, so a pattern costs a few hundred bytes and no download. The seed is the tool's id,
+   so each tool always keeps its own pattern. */
+var WV = (function(){
+  var PAL = { con:["#B5122F","#F5B301","#FFFFFF","#1B1420","#F26A21"], np:["#0B6B4C","#F5B301","#FFFFFF","#B5122F","#1B1420"],
+              fin:["#27348F","#F26A21","#FFFFFF","#F5B301","#E0456B"], util:["#2B2530","#2BA7A0","#FFFFFF","#F5B301","#F26A21"] };
+  var mem = {}, can = null;
+  function hash(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  /* thread colour at (x,y) of a motif: stepped diamonds, temple steps, crosses, chevrons — mirrored both ways like the real cloth */
+  function cell(h, x, y, W, H){
+    var dx = Math.abs(x - (W-1)/2), dy = Math.abs(y - (H-1)/2), k = h % 5, d;
+    dx = Math.floor(dx); dy = Math.floor(dy);
+    if(k === 0) d = dx + dy;
+    else if(k === 1) d = Math.max(dx, dy) + (Math.min(dx, dy) > 1 ? 1 : 0);
+    else if(k === 2) d = dx + 2*Math.floor(dy/2);
+    else if(k === 3) d = Math.abs(dx - dy) + (dx > 3 ? 2 : 0);
+    else d = Math.floor(dx/2)*2 + dy;
+    return (d + (h >>> 5) % 3);
+  }
+  var SEQ = [[1,0,2,0,3,0,1,0],[2,0,0,1,0,3,3,0],[1,1,0,4,0,2,0,0],[3,1,0,0,2,0,4,0],[2,1,0,2,0,0,1,0],[4,0,1,0,0,2,0,3]];
+  function color(h, d, p){ return p[SEQ[(h >>> 9) % SEQ.length][d % 8]]; }
+  function strip(seed, pal){
+    var key = seed + "|" + pal; if(key in mem) return mem[key];
+    mem[key] = "none";
+    try{
+      if(!can) can = document.createElement("canvas");
+      var h = hash(seed), W = [11,13,15,17][(h >>> 14) % 4], H = 9, g, p = PAL[pal] || PAL.util;
+      can.width = W; can.height = H; g = can.getContext("2d");
+      for(var y = 0; y < H; y++) for(var x = 0; x < W; x++){
+        g.fillStyle = (y === 0 || y === H-1) ? p[(x % 2) ? 1 : 0] : color(h, cell(h, x, y-1, W, H-2), p); g.fillRect(x, y, 1, 1);
+      }
+      mem[key] = "url(" + can.toDataURL("image/png") + ")";
+    }catch(e){}
+    return mem[key];
+  }
+  return { strip:strip, hash:hash, cell:cell, color:color, PAL:PAL };
+})();
+function wvVar(t){ return "--w:" + WV.strip(t.id, t.cat); }
+document.documentElement.style.setProperty("--w-hem", WV.strip("ganak-hem", "con"));
+
+/* The loom on Home: a cloth that weaves itself. The canvas is about 60×22 pixels, so each step is a handful of 1px dots.
+   It fills in about a second, then adds a thread now and then for half a minute and rests; tap = a new pattern.
+   Off screen, in a hidden tab or with "reduce motion": no work at all. */
+var LOOM = { t:0, n:0 };
+function loomRow(y, W){   /* bands of different motifs, one under the other */
+  var P = ["con","np","con","fin","util"], S = LOOM.seed, band = Math.floor(y/13), yy = y % 13, h = WV.hash("b" + S + "." + band), p = WV.PAL[P[(band + S) % P.length]], r = [], mw = [11,15,19,13][h % 4];
+  for(var x = 0; x < W; x++){
+    if(yy === 0) r.push("#1B1420"); else if(yy === 1 || yy === 12) r.push(x % 2 ? "#F5B301" : p[0]);
+    else r.push(WV.color(h, WV.cell(h, (x + 400 - (W >> 1) + (mw >> 1)) % mw, yy - 2, mw, 10), p));
+  }
+  return r;
+}
+function loomStart(fresh){
+  var el = document.getElementById("loomC"), cv = el && el.querySelector("canvas"), g = null; clearTimeout(LOOM.t);
+  if(!cv) return;
+  try{ g = cv.getContext("2d"); }catch(e){}
+  if(!g) return;
+  var px = 6, W = Math.max(40, Math.ceil((el.clientWidth || 360)/px)), H = 22, sh = el.querySelector(".loom-s"), box = document.getElementById("loom");
+  if(fresh || LOOM.seed === undefined){ LOOM.seed = fresh ? (LOOM.seed || 0) + 1 : Math.floor(Date.now()/864e5) % 97; LOOM.n = 0; }   /* a new cloth every day */
+  cv.width = W; cv.height = H;
+  function put(y, at, from, to){ var r = loomRow(y, W); for(var x = from; x < to; x++){ g.fillStyle = r[x]; g.fillRect(x, at, 1, 1); } }
+  function still(){ for(var i = 0; i < H; i++) put(LOOM.n + i, i, 0, W); }
+  if(RMQ.matches){ still(); return; }
+  g.fillStyle = "#1B1420"; g.fillRect(0, 0, W, H);
+  for(var w = 0; w < W; w += 2){ g.fillStyle = "#2E2436"; g.fillRect(w, 0, 1, H); }   /* the warp threads */
+  box.classList.add("on");
+  var row = 0, x = 0, slow = 0, el2 = el;
+  function step(){
+    if(!document.contains(el2)) return;
+    if(document.hidden || homeEl.style.display === "none"){ LOOM.t = setTimeout(step, 900); return; }
+    var sp = slow ? Math.ceil(W/14) : Math.ceil(W/2), y = Math.min(row, H-1);
+    if(row >= H && x === 0){ g.drawImage(cv, 0, 1, W, H-1, 0, 0, W, H-1); g.fillStyle = "#1B1420"; g.fillRect(0, H-1, W, 1); LOOM.n++; }
+    var a = x, b = Math.min(W, x + sp), lr = (row % 2 === 0);
+    put(LOOM.n + y, y, lr ? a : W - b, lr ? b : W - a);
+    x = b;
+    sh.style.transform = "translate(" + ((lr ? x : W - x)*el.clientWidth/W).toFixed(0) + "px," + ((y + .5)*el.clientHeight/H).toFixed(0) + "px)";
+    if(x >= W){ x = 0; row++; if(row >= H) slow = 1; }
+    if(row > H + 26){ box.classList.remove("on"); return; }   /* cloth done: rest */
+    LOOM.t = setTimeout(step, slow ? 55 : 26);
+  }
+  step();
+}
+/* a card's strip is woven the first time it scrolls into view */
+var WVO = (window.IntersectionObserver && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) ? new IntersectionObserver(function(es){
+  es.forEach(function(e, i){ if(!e.isIntersecting) return; WVO.unobserve(e.target); setTimeout(function(){ e.target.classList.remove("pre"); }, 40*(i % 6)); });
+}, {rootMargin:"0px 0px -4% 0px"}) : null;
+var WV_SEEN = {};
+function weaveCards(){
+  if(!WVO) return;
+  [].forEach.call(listEl.querySelectorAll(".tcard"), function(c){ var k = c.dataset.id; if(WV_SEEN[k]) return; WV_SEEN[k] = 1; c.classList.add("pre"); WVO.observe(c); });
+}
 function cardHtml(t){
-  return '<button class="tcard cat-'+t.cat+'" data-id="'+t.id+'">'
+  return '<button class="tcard cat-'+t.cat+'" data-id="'+t.id+'"><span class="wv" style="'+wvVar(t)+'"></span>'
     + (t.neu ? '<span class="neu">'+S(UI.neu)+'</span>' : (t.star ? '<span class="star" title="PRERAK">★</span>' : ''))
     + '<span class="ic">'+icHtml(t)+'</span>'
     + '<span class="nm">'+esc(S(t.nm))+'</span>'
@@ -4266,10 +4511,10 @@ function renderHome(){
     ["con","np","fin","util"].forEach(function(c){
       var g = hit.filter(function(t){ return t.cat === c; });
       if(!g.length) return;
-      html += '<div class="eyebrow">'+esc(S(CATNAME[c]))+'</div><div class="grid">' + g.map(cardHtml).join("") + '</div>';
+      html += '<div class="eyebrow" data-k="'+c+'" style="--w:'+WV.strip("title-"+c, c)+'">'+esc(S(CATNAME[c]))+'</div><div class="grid">' + g.map(cardHtml).join("") + '</div>';
     });
   } else {
-    html = '<div class="eyebrow">'+hit.length+' '+esc(S(UI.ntool))+'</div><div class="grid">' + hit.map(cardHtml).join("") + '</div>';
+    html = '<div class="eyebrow" data-k="'+(cat === "all" ? "con" : cat)+'" style="--w:'+WV.strip("title-"+cat, cat === "all" ? "con" : cat)+'">'+npd(hit.length)+' '+esc(S(UI.ntool))+'</div><div class="grid">' + hit.map(cardHtml).join("") + '</div>';
   }
   listEl.innerHTML = html;
 }
@@ -4290,11 +4535,21 @@ function negErr(t, v){
   return null;
 }
 function fieldHtml(f, val){
+  var auto = "";
   var warn = (f.exrate && !(typeof RATES_OK!=="undefined" && (f.rk ? rateOk(f.rk) : RATES_OK))) ? '<span class="exrate">'+L("⚠️ नमुना दर","⚠️ example rate")+'</span>' : '';
   /* saved rate still in the box but old → say how old (not when the user typed their own today) */
   if(!warn && f.rk && typeof RATES!=="undefined" && String(val)===String(RATES[f.rk])){
     var age=rateStale(f.rk);
     if(age) warn='<span class="exrate old">⏱ '+L(npd(age)+" दिन पुरानो दर", age+" days old")+'</span>';
+  }
+  if(typeof AUTO!=="undefined"){
+    if(f.rk && autoRate(f.rk)){
+      warn="";
+      if(autoOn(f.rk) && parseFloat(val)===autoRate(f.rk)){ var ag=autoAge(AUTO.metal.date);
+        warn='<span class="exrate '+(ag>=3?"old":"live")+'">'+esc(autoDay(AUTO.metal.date))+L(" को दर"," rate")+(f.rk==="tejabi"?L(", अनुमान",", estimate"):"")+'</span>'; }
+      else if(rateOk(f.rk) && RATES[f.rk]!==autoRate(f.rk)) auto='<span class="arate" role="button" tabindex="0" data-ar="'+f.rk+'">'+esc(autoDay(AUTO.metal.date))+L(" को दर रु "," rate Rs ")+fmt(autoRate(f.rk),0)+L(" राख्ने"," · use it")+'</span>';
+    }
+    if(cur && cur.id==="fx" && f.k==="rate" && parseFloat(val)===fxRate(state.fx.c)) warn='<span class="exrate '+(autoAge(AUTO.fx.date)>=3?"old":"live")+'">'+esc(autoDay(AUTO.fx.date))+L(" को दर"," rate")+'</span>';
   }
   var lab = '<span class="fl">'+esc(S(f.l))+(f.u ? ' <em>'+esc(S(f.u))+'</em>' : '')+warn+'</span>', inp;
   if(f.t === "s"){
@@ -4309,7 +4564,7 @@ function fieldHtml(f, val){
     inp = '<input type="number" inputmode="decimal" step="any" enterkeyhint="next" data-k="'+f.k+'" value="'+esc(val)+'">';
     if(isMoney(f)) inp += '<span class="fhint">'+esc(moneyHint(val))+'</span>';
   }
-  return '<label class="f'+(f.w?" half":"")+'">'+lab+inp+'</label>';
+  return '<label class="f'+(f.w?" half":"")+'">'+lab+inp+auto+'</label>';
 }
 /* रु fields: live "रु 20,00,000 · 20 लाख" under the box, so a missing/extra zero shows at once */
 function isMoney(f){ return !f.t && f.u && f.u[0] === "रु"; }
@@ -4471,14 +4726,16 @@ function openTool(id){
       if(!bad && f.t === "s") bad = !f.o.some(function(o){ return String(o[0]) === String(v[f.k]); });
       if(bad) v[f.k] = (f.d === undefined ? "" : f.d);
     });
+    autoPrep(t, v);
     if(t.prep) t.prep(v);
   }
+  toolEl.style.setProperty("--w", WV.strip(t.id, t.cat));
   toolEl.innerHTML =
     '<button class="tback" id="tback">← '+L("गृहपृष्ठ (Dashboard)","Dashboard")+'</button>'
     + '<div class="thero cat-'+t.cat+'"><div class="hkick">'+esc(S(CATNAME[t.cat]))+'</div>'
     + '<div class="t-nm">'+esc(S(t.nm))+'</div>'
     + '<div class="hinf">'+esc(S(INFO[t.id]||t.sb))+'</div>'
-    + '<span class="temo" aria-hidden="true">'+t.ic+'</span></div>'
+    + '<span class="tpatch wv" aria-hidden="true" style="'+wvVar(t)+'"><span>'+icHtml(t)+'</span></span><span class="hem wv" style="'+wvVar(t)+'"></span></div>'
     + (t.banner ? '<div class="fxnote">ℹ️ '+esc(S(t.banner))+'</div>' : '')
     + '<div class="ex"><span><b>'+esc(S(UI.exlab))+'</b> '+esc(S(t.ex))+'</span><button id="exBtn">'+esc(S(UI.fill))+'</button></div>'
     + (t.custom ? '<div id="cust"></div>' : '<div class="fields" id="fields"></div><div id="out"></div>')
@@ -6599,7 +6856,7 @@ function renderDrawer(){
     +'<div class="dr-sec">'+L("सामग्रीको दर","Material rates")+'</div><div class="rgrid">'
     +RATEDEF.map(function(rd){ return '<label class="rlab">'+esc(S(rd[1]))+'<input class="pfin" data-rk="'+rd[0]+'" type="number" inputmode="decimal" step="any" value="'+RATES[rd[0]]+'"></label>'; }).join('')
     +'</div>'+RATEGRP.map(function(g){ return '<div class="dr-sec">'+esc(S(g[0]))+'</div><div class="rgrid">'
-      +g[1].map(function(rd){ return '<label class="rlab">'+esc(S(rd[1]))+(rateOk(rd[0])?'':' ⚠️')+(rateStale(rd[0])?' ⏱'+npd(rateStale(rd[0]))+L("दि","d"):'')+'<input class="pfin" data-rk="'+rd[0]+'" type="number" inputmode="decimal" step="any" value="'+RATES[rd[0]]+'"></label>'; }).join('')+'</div>'; }).join('')
+      +g[1].map(function(rd){ return '<label class="rlab">'+esc(S(rd[1]))+(rateOk(rd[0])?'':autoOn(rd[0])?' · '+L('आफैँ','auto')+(rd[0]==='tejabi'?L(', अनुमान',', estimate'):''):' ⚠️')+(rateStale(rd[0])?' ⏱'+npd(rateStale(rd[0]))+L("दि","d"):'')+'<input class="pfin" data-rk="'+rd[0]+'" type="number" inputmode="decimal" step="any" value="'+rateVal(rd[0])+'"></label>'; }).join('')+'</div>'; }).join('')
     +'<div class="drnote">'+(allRatesOk()
       ? L("दर तपाईंले मिलाइसक्नुभयो ✓ — बजार बदलिए फेरि यहीँ अपडेट गर्नुहोस्।","You've set your rates ✓ — update here whenever the market changes.")
       : L("⚠️ यी नमुना (example) दर हुन् — आफ्नै बजार दर हालेर तल Save थिच्नुहोस्।","⚠️ These are example rates — enter your own and press Save below."))+'</div>'
@@ -6766,8 +7023,8 @@ document.getElementById("drawer").addEventListener("click",function(e){
   var del=e.target.closest(".rx[data-del]");
   if(del){ REM.splice(+del.dataset.del,1); saveRem(); renderDrawer(); renderSide(); return; }
   if(e.target.id==="rtSave"){
-    document.querySelectorAll("[data-rk]").forEach(function(el){ var rv=parseFloat(el.value); if(rv>0) RATES[el.dataset.rk]=rv; });
-    saveRates(); confirmAllRates(); for(var _sk in RATES) RATE_TS[_sk]=Date.now(); saveTs(); applyRateDefaults(true);
+    document.querySelectorAll("[data-rk]").forEach(function(el){ var rv=parseFloat(el.value), k=el.dataset.rk; if(rv>0 && !(autoOn(k) && rv===autoRate(k))) RATES[k]=rv; });
+    saveRates(); confirmAllRates(); for(var _sk in RATES) if(!autoOn(_sk)) RATE_TS[_sk]=Date.now(); saveTs(); applyRateDefaults(true);
     if(cur && !cur.custom){ renderFields(); compute(); }
     renderDrawer(); renderHomeHero();
     toast(L("दर save भयो ✓","Rates saved ✓")); return; }
@@ -6804,7 +7061,7 @@ document.getElementById("drawer").addEventListener("input",function(e){
   if(e.target.id==="pfName"){ PROF.name=e.target.value; saveProf(); }
   if(e.target.id==="pfBiz"){ PROF.biz=e.target.value; saveProf(); }
   if(e.target.id==="pfPh"){ PROF.ph=e.target.value; saveProf(); }
-  if(e.target.dataset.rk){ var rv=parseFloat(e.target.value); if(rv>0){ RATES[e.target.dataset.rk]=rv; saveRates();
+  if(e.target.dataset.rk){ var rv=parseFloat(e.target.value); if(rv>0){ if(autoRate(e.target.dataset.rk)===rv) return; RATES[e.target.dataset.rk]=rv; saveRates();
     if(rv!==RATES_FACTORY[e.target.dataset.rk]) confirmKey(e.target.dataset.rk);
     stampRate(e.target.dataset.rk);
     applyRateDefaults(true);
@@ -6824,25 +7081,44 @@ function bizCardHtml(){
 }
 function rateNudge(){
   if(allRatesOk()) return "";
-  return '<button class="ratenudge" id="rateNudge">⚠️ '
-    +L("केही दर (सामग्री, सुन, बिजुली) अझै नमुना (example) छन् — आफ्नै बजार दर हाल्नुहोस्","Some rates (materials, gold, electricity) are still examples — set your own market rates")
+  return '<button class="ratenudge" id="rateNudge">'
+    +L("सामग्री र बिजुलीका केही दर अझै नमुना हुन्। आफ्नो बजारको दर हाल्नुहोस्।","Some material and electricity rates are still examples. Set your own.")
     +' <b>'+L("मिलाउनुहोस् →","Set now →")+'</b></button>';
 }
+/* ---- v11.4 home: the loom, then search, then today's rates ---- */
+function rollHtml(s){ return '<span class="rs">'+esc(L("रु","Rs"))+'</span>'+String(s).split("").map(function(c,i){ return '<i style="--i:'+i+'">'+esc(c)+'</i>'; }).join(""); }
+function bhauHtml(){
+  if(typeof AUTO==="undefined") return "";
+  var c2=(state.fx && state.fx.c && state.fx.c!=="USD") ? state.fx.c : "QAR", nm=function(c){ var r=c; FX.forEach(function(x){ if(x[0]===c) r=S(x[1]); }); return r; };
+  var ma=autoAge(AUTO.metal.date), fa=autoAge(AUTO.fx.date), old=Math.max(ma,fa)>=3;
+  var it=[["gold",L("सुन, छापावाल · १ तोला","Fine gold · 1 tola"),fmt(rateVal("gold"),0),autoOn("gold")],["silver",L("चाँदी · १ तोला","Silver · 1 tola"),fmt(rateVal("silver"),0),autoOn("silver")],
+    ["USD",nm("USD")+" · "+npd(1),fmt(fxRate("USD"),2),true],[c2,nm(c2)+" · "+npd(1),fmt(fxRate(c2),fxRate(c2)<5?4:2),true]];
+  var d=AUTO.metal.date===AUTO.fx.date ? autoDay(AUTO.metal.date) : L("सुन ","gold ")+autoDay(AUTO.metal.date)+" · "+L("मुद्रा ","currency ")+autoDay(AUTO.fx.date);
+  return '<section class="bhau" id="bhau"><div class="bhau-h"><b>'+(Math.max(ma,fa)===0 ? L("आजको भाउ","Today's rates") : L("पछिल्लो भाउ","Latest rates"))+'</b><span'+(old?' class="old"':'')+'>'+esc(d)
+    +(old ? L(" · नयाँ लिन इन्टरनेट खोल्नुहोस्"," · go online for new rates") : '')+'</span></div><div class="bhau-g">'
+    +it.map(function(x){ return '<button data-bh="'+x[0]+'" aria-label="'+esc(x[1]+" "+L("रु","Rs")+" "+x[2])+'"><em>'+esc(x[1])+(x[3]?'':L(" (तपाईंको दर)"," (your rate)"))+'</em><span class="bv" aria-hidden="true">'+rollHtml(x[2])+'</span></button>'; }).join("")
+    +'</div><div class="bhau-s">'+L("सुनचाँदी: नेपाल सुनचाँदी व्यवसायी महासंघ, ","Gold and silver: FENEGOSIDA, via ")+'<a href="https://www.pricenepal.com/gold-price-nepal/" target="_blank" rel="noopener">PriceNepal</a>'+L(" मार्फत। मुद्रा: नेपाल राष्ट्र बैंक, खरिद दर।",". Currency: Nepal Rastra Bank, buying rate.")+'</div></section>';
+}
+var BHAU_LAST="";
 function renderHomeHero(){
-  var el=document.getElementById("hhero"); if(!el) return;
-  el.innerHTML= rateNudge() + bizCardHtml() + homeClockHtml() +'<div class="hhero"><div class="hkick">GANAK · '+L("नेपाली हिसाब","Nepali calculators")+'</div>'
-    +'<div class="htime" id="htime"></div>'
-    +'<div class="t-nm">'+L("आज के हिसाब गर्ने?","What are we calculating today?")+'</div>'
-    +'<div class="hinf">'+L("निर्माण, जग्गा, मिति र पैसाका "+npd(TOOLS.length)+" वटा नि:शुल्क tools — offline चल्छ, नतिजा एकै टचमा WhatsApp मा।",TOOLS.length+" free tools for construction, land, dates and money — works offline, results shared in one tap.")+'</div>'
-    +'<span class="hnotice" id="hnotice" hidden></span>'
-    +'<button class="hslide" id="hslide" aria-label="tools showcase"></button>'
-    +'<button class="instb'+(window.__dp?' on':'')+'" id="instBtn">📲 '+L("Phone मा install गर्नुहोस्","Install on your phone")+'</button>'
-    +'<span class="hic2">'+TAPEIC+'</span></div>'
-    +'<div class="htoday" id="htoday" hidden></div>';
+  var el=document.getElementById("hhero"), mid=document.getElementById("hmid"); if(!el || !mid) return;
+  if(!document.getElementById("loom") || el._l!==LANG || el._dp!==!!window.__dp){
+    el._l=LANG; el._dp=!!window.__dp;
+    el.innerHTML='<div class="loom" id="loom"><div class="loom-c" id="loomC" role="img" aria-label="'+L("ढाका कपडा","Dhaka cloth")+'"><canvas></canvas><span class="loom-s"></span></div>'
+      +'<div class="loom-b"><div class="htime" id="htime"></div><div class="t-nm">'+L("आज के हिसाब गर्ने?","What are we working out today?")+'</div>'
+      +'<span class="hnotice" id="hnotice" hidden></span>'
+      +'<button class="instb'+(window.__dp?' on':'')+'" id="instBtn">📲 '+L("Phone मा install गर्नुहोस्","Install on your phone")+'</button></div></div>';
+    loomStart(false);
+  }
+  mid.innerHTML=bizCardHtml()+bhauHtml()+rateNudge()+'<div class="htoday" id="htoday" hidden></div>'+homeClockHtml()
+    +'<button class="hslide" id="hslide" aria-label="tools showcase"></button>';
+  var sig=JSON.stringify([AUTO_SIG(),LANG]), bh=document.getElementById("bhau");
+  if(bh && sig!==BHAU_LAST){ BHAU_LAST=sig; if(!RMQ.matches) bh.classList.add("go"); }
   htToday(); wcTilt(document.getElementById("hwWatch") || document.getElementById("hvDial"));
   if(HCLK === "v") hvTick(Date.now()); else hwText(Date.now());
-  clockStart();
+  clockStart(); if(typeof hsFill==="function") hsFill();
 }
+function AUTO_SIG(){ return typeof AUTO==="undefined" ? 0 : [AUTO.metal,AUTO.fx.date]; }
 /* home "आज" card: today's BS date + tithi, and today's / the next listed festival */
 function htToday(){
   var el = document.getElementById("htoday"); if(!el) return;
@@ -7171,7 +7447,7 @@ listEl.addEventListener("click",function(e){
   var h=e.target.closest(".hitem");
   if(h){
     var x=HIST[+h.dataset.hi]; if(!x) return;
-    state[x.t]=JSON.parse(JSON.stringify(x.v));
+    state[x.t]=JSON.parse(JSON.stringify(x.v)); state[x.t]._ad=AUTO.metal.date;   /* a saved sum keeps the rate it was made with */
     if(typeof saveState==="function") saveState();
     openedInApp=true;
     if(location.hash==="#"+x.t) openTool(x.t); else location.hash="#"+x.t;
@@ -7190,7 +7466,13 @@ renderHome=function(){
   var g=[]; RECENT.forEach(function(id){ TOOLS.forEach(function(t){ if(t.id===id) g.push(t); }); });
   if(!g.length) return;
   listEl.insertAdjacentHTML("afterbegin",
-    '<div class="eyebrow">🕘 '+L("हालै चलाएका — छिटो फर्कन (तल सूचीमा पनि छन्)","Recently used — quick access (also listed below)")+'</div><div class="grid">'+g.map(cardHtml).join("")+'</div>');
+    '<div class="eyebrow" data-k="util" style="--w:'+WV.strip("title-recent","util")+'">'+L("हालै चलाएका","Recently used")+'</div><div class="grid">'+g.map(cardHtml).join("")+'</div>');
+};
+var _v114home=renderHome;
+renderHome=function(){
+  _v114home();
+  var m=document.getElementById("hmid"); if(m) m.style.display=(cat!=="all"||query.trim()) ? "none" : "";   /* searching: results come straight under the box */
+  weaveCards();
 };
 renderHome();
 
@@ -7198,7 +7480,7 @@ renderHome();
 var THEME_SET="", DARKQ=window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 try{ THEME_SET=localStorage.getItem("ganak_theme")||""; }catch(e){}
 var THEME=THEME_SET || (DARKQ && DARKQ.matches ? "dark" : "light");
-function themeColor(){ var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", THEME==="dark" ? "#111A2F" : "#2E3A5C"); }
+function themeColor(){ var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", "#1B1420"); }
 function setTheme(t){
   /* "auto" = follow the phone again */
   if(t==="auto"){ THEME_SET=""; THEME=(DARKQ && DARKQ.matches) ? "dark" : "light"; try{localStorage.removeItem("ganak_theme");}catch(e){} }
@@ -7235,8 +7517,8 @@ function isV1Rate(k){ return RATEDEF.some(function(r){ return r[0]===k; }); }
 function rateOk(k){ return isV1Rate(k) ? !!RATES_OK : !!RATE_OKK[k]; }
 function saveOkk(){ try{localStorage.setItem("ganak_rates_okk",JSON.stringify(RATE_OKK));}catch(e){} }
 function confirmKey(k){ if(isV1Rate(k)) confirmRates(); else { RATE_OKK[k]=1; saveOkk(); } }
-function confirmAllRates(){ confirmRates(); for(var k in RATES) if(!isV1Rate(k)) RATE_OKK[k]=1; saveOkk(); }
-function allRatesOk(keys){ if(typeof RATES==="undefined") return false; keys = keys || Object.keys(RATES); return keys.every(rateOk); }
+function confirmAllRates(){ confirmRates(); for(var k in RATES) if(!isV1Rate(k) && !autoOn(k)) RATE_OKK[k]=1; saveOkk(); }
+function allRatesOk(keys){ if(typeof RATES==="undefined") return false; keys = keys || Object.keys(RATES); return keys.every(function(k){ return rateOk(k) || autoOn(k); }); }
 for(var _nk in RATES){ if(!isV1Rate(_nk) && RATES[_nk]!==RATES_FACTORY[_nk]) RATE_OKK[_nk]=1; }
 /* when each rate was last saved — gold/silver move daily, so an old saved rate gets a "⏱ N दिन पुरानो" badge.
    Rates confirmed before v8.4 have no date yet: they start counting from today. */
@@ -7244,6 +7526,72 @@ var RATE_TS={}; try{ RATE_TS=JSON.parse(localStorage.getItem("ganak_rates_ts")||
 function saveTs(){ try{localStorage.setItem("ganak_rates_ts",JSON.stringify(RATE_TS));}catch(e){} }
 function stampRate(k){ RATE_TS[k]=Date.now(); saveTs(); }
 (function(){ var ch=false; for(var k in RATES){ if(rateOk(k) && !RATE_TS[k]){ RATE_TS[k]=Date.now(); ch=true; } } if(ch) saveTs(); })();
+/* ---- v11.4: today's gold, silver and currency rates come by themselves ----
+   .github/workflows/rates.yml looks at the sources three times a day and leaves rates.json on the "rates" branch; the app reads
+   that one small file when it opens. No connection: the last rates stay, always with their own date. A rate the user saved
+   in Settings always wins. AUTO starts with the rates known when this version was made. Never written into RATES/ganak_rates. */
+var AUTO_KEY="gk_auto", AUTO_URL="https://raw.githubusercontent.com/asrayacreate/ganak/rates/rates.json", AUTO_AT=0;
+var AUTO={ metal:{date:"2026-12-31",gold:244900,silver:3065},
+  fx:{date:"2026-12-31",r:{INR:1.6,USD:149.59,EUR:158.72,GBP:190.09,AUD:96.95,SGD:114.92,JPY:0.921,CNY:22.45,SAR:39.86,QAR:41.04,AED:40.73,MYR:35.89,KRW:0.1122,KWD:482,BHD:396.74,OMR:388.55}} };
+var TEJABI_R=291200/295700;   /* tejabi has no daily source: estimated from fine gold in the 9 Oct 2026 proportion, and marked "अनुमान" */
+function nptDay(ms){ return new Date((ms===undefined?Date.now():ms)+345*60000).toISOString().slice(0,10); }
+function autoTake(j){   /* only newer, complete, sane figures get in */
+  if(!j || typeof j!=="object") return false;
+  var ch=false, max=nptDay(Date.now()+864e5), okD=function(d){ return typeof d==="string" && /^20\d\d-\d\d-\d\d$/.test(d) && d<=max; };
+  var bt=function(x,a,b){ return typeof x==="number" && isFinite(x) && x>=a && x<=b; }, m=j.metal, f=j.fx;
+  if(m && okD(m.date) && m.date>=AUTO.metal.date && bt(m.gold,80000,900000) && bt(m.silver,800,30000)
+     && (m.date!==AUTO.metal.date || m.gold!==AUTO.metal.gold || m.silver!==AUTO.metal.silver)){ AUTO.metal={date:m.date,gold:m.gold,silver:m.silver}; ch=true; }
+  if(f && okD(f.date) && f.date>=AUTO.fx.date && f.r && FX.every(function(x){ return bt(f.r[x[0]], x[2]/2.5, x[2]*2.5); })
+     && (f.date!==AUTO.fx.date || JSON.stringify(f.r)!==JSON.stringify(AUTO.fx.r))){ AUTO.fx={date:f.date,r:f.r}; ch=true; }
+  return ch;
+}
+function autoRate(k){ var m=AUTO.metal; return k==="gold" ? m.gold : k==="silver" ? m.silver : k==="tejabi" ? Math.round(m.gold*TEJABI_R/100)*100 : 0; }
+function autoOn(k){ return !!autoRate(k) && !rateOk(k); }
+function rateVal(k){ return autoOn(k) ? autoRate(k) : RATES[k]; }
+function autoAge(d){ return Math.max(0, Math.round((Date.parse(nptDay())-Date.parse(d))/864e5)); }
+function autoDay(d){   /* "१६ पुस" / "31 Dec" */
+  var p=d.split("-").map(Number), b=adToBs(p[0],p[1],p[2]);
+  return L(b ? npd(b.d)+" "+bsM(b.m-1) : d, p[2]+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][p[1]-1]);
+}
+function autoApplyFx(){
+  var p=AUTO.fx.date.split("-").map(Number), b=adToBs(p[0],p[1],p[2]);
+  FX.forEach(function(x){ if(AUTO.fx.r[x[0]]>0) x[2]=AUTO.fx.r[x[0]]; });
+  FX_DATE[0]=(b ? npd(b.y)+" "+BSM_NE(b.m-1)+" "+npd(b.d)+" ("+AUTO.fx.date+")" : AUTO.fx.date)+" · नेपाल राष्ट्र बैंक, खरिद दर";
+  FX_DATE[1]=AUTO.fx.date+" · Nepal Rastra Bank buying rate";
+  TOOLS.forEach(function(t){ if(t.id==="fx") t.f.forEach(function(f){ if(f.k==="rate") f.d=fxRate("USD"); }); });
+}
+function BSM_NE(i){ var k=LANG, s; LANG=0; try{ s=bsM(i); }finally{ LANG=k; } return s; }
+/* a tool's own boxes follow the day's rate once per new date; what the user types stays for that day */
+function autoPrep(t, v){
+  if(!t.f || v._ad===AUTO.metal.date) return;
+  var hit=false; t.f.forEach(function(f){ if(f.rk && autoRate(f.rk)){ hit=true; if(autoOn(f.rk)) v[f.k]=autoRate(f.rk); } });
+  if(hit) v._ad=AUTO.metal.date;
+}
+/* back from a saved own rate to the day's rate */
+function autoUse(k){
+  delete RATE_OKK[k]; delete RATE_TS[k]; RATES[k]=RATES_FACTORY[k]; saveRates(); saveOkk(); saveTs();
+  TOOLS.forEach(function(t){ if(t.f) t.f.forEach(function(f){ if(f.rk===k && state[t.id]) state[t.id][f.k]=autoRate(k); }); });
+  applyRateDefaults(); if(typeof saveState==="function") saveState();
+  if(cur && !cur.custom){ renderFields(); compute(); } renderDrawer(); renderHomeHero();
+}
+function autoRefresh(force){
+  if(!force && Date.now()-AUTO_AT<3*36e5) return;
+  if(!window.fetch || navigator.onLine===false) return;
+  AUTO_AT=Date.now();
+  fetch(AUTO_URL,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    if(!autoTake(j)) return;
+    try{ localStorage.setItem(AUTO_KEY, JSON.stringify(AUTO)); }catch(e){}
+    autoApplyFx(); applyRateDefaults(); renderHomeHero(true); renderDrawer();
+    /* the open tool: only when nobody is typing in it */
+    var a=document.activeElement;
+    if(cur && !cur.custom && !(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && toolEl.contains(a))){
+      var v=state[cur.id]; autoPrep(cur, v); if(cur.prep) cur.prep(v); renderFields(); compute();
+    }
+  }).catch(function(){ AUTO_AT=0; });   /* offline or blocked: try again at the next chance */
+}
+try{ autoTake(JSON.parse(localStorage.getItem(AUTO_KEY)||"null")); }catch(e){}
+/* "Save rates" in an older version also marked untouched sample gold/silver figures as the user's own — those are not theirs */
+["gold","tejabi","silver"].forEach(function(k){ if(RATE_OKK[k] && RATES[k]===RATES_FACTORY[k]){ delete RATE_OKK[k]; delete RATE_TS[k]; } });
 var RATE_STALE={gold:2,tejabi:2,silver:2,loan:180,epf:180};   /* days; NEA tariff (e…) 365; materials 120 */
 function rateStale(k){
   if(typeof RATE_TS==="undefined" || !RATE_TS[k] || !rateOk(k)) return 0;
@@ -7256,13 +7604,13 @@ function applyRateDefaults(sync){
     t.f.forEach(function(f){
       var rk = f.rk || (m && f.k===m[0] ? m[1] : null);   /* field-level rk: e.g. ढलान cement/rod */
       if(!rk || !(rk in RATES)) return;
-      f.d=RATES[rk];
-      if(sync && state[t.id]) state[t.id][f.k]=RATES[rk];
+      f.d=rateVal(rk);
+      if(sync && state[t.id]) state[t.id][f.k]=rateVal(rk);
     });
   });
   if(sync && typeof saveState==="function") saveState();
 }
-applyRateDefaults();
+applyRateDefaults(); autoApplyFx();
 (function(){
   var RK={glass:"glass",rod:"steel",brick:"brick",tile:"tile",ceiling:null,paint:null,timber:null,solar:null};
   TOOLS.forEach(function(t){
@@ -7285,6 +7633,55 @@ TOOLS.forEach(function(t){
     return r;
   };
 });
+/* ---- v11.4: "प्रेरकसँग दर माग्ने" — under the result of the building tools. Opens the user's own WhatsApp with the sum typed in,
+   to PRERAK; nothing is sent until they press send there. Kept short: long wa.me links get cut in the installed app. */
+var QUOTE_WA="9779855069733", QUOTE_OFF={tank:1,timber:1};
+function quoteOn(t){ return t && t.cat==="con" && !QUOTE_OFF[t.id]; }
+function quoteText(){
+  var t=cur, v=state[t.id], big=[], A=[];
+  if(lastOut && lastOut.rows) lastOut.rows.forEach(function(r){ if(r.c.indexOf("big")>=0 && big.length<2) big.push(S(r.l)+": "+r.v+(S(r.u)?" "+S(r.u):"")); });
+  if(t.f) visFields(t,v).forEach(function(f){
+    var val=v[f.k]; if(val===""||val===undefined||val===null) return;
+    if(f.t==="s") f.o.forEach(function(o){ if(String(o[0])===String(val)) val=S(o[1]); });
+    A.push(S(f.l)+": "+val+(f.u && !isMoney(f) ? " "+S(f.u) : ""));
+  });
+  var head=L("नमस्ते प्रेरक, यो कामको दर चाहियो।","Hello Prerak, I need a rate for this work.")+"\n"+L("काम: ","Work: ")+S(t.nm)+(big.length?"\n"+big.join("\n"):"");
+  var tail="\n"+L("ठाउँ: ","Place: ")+"\n"+L("(गणक एपबाट)","(from the Ganak app)"), mid="";
+  A.some(function(x){ if(encodeURIComponent(head+mid+"\n"+x+tail).length>1500) return true; mid+="\n"+x; return false; });
+  return head+mid+tail;
+}
+function quoteHtml(t){
+  return '<div class="quote'+(QUOTE_SEEN===t.id?'':' wo')+'" id="quote"><div class="wv" style="'+wvVar(t)+'" data-k="con"></div><div class="quote-b">'
+    +'<div class="quote-t">'+L("यो काम गराउने हो?","Need this work done?")+'</div>'
+    +'<p class="quote-p">'+L("प्रेरक मल्टिपर्पोज, हेटौँडाले निर्माण र इन्टेरियरको काम गर्छ। यही हिसाब पठाएर दर माग्नुहोस्।","Prerak Multipurpose, Hetauda does construction and interior work. Send this sum and ask for a rate.")+'</p>'
+    +'<div class="quote-a"><a class="qw" id="qWa" href="https://wa.me/'+QUOTE_WA+'" target="_blank" rel="noopener">'+L("प्रेरकसँग दर माग्ने","Ask Prerak for a rate")+'</a>'
+    +'<a class="qc" id="qCall" href="tel:9855069733">'+L("फोन गर्ने","Call")+'</a></div>'
+    +'<div class="quote-n">'+L("WhatsApp खुल्छ। त्यहाँ हेरेर आफैँले पठाएपछि मात्र जान्छ।","Opens WhatsApp. Nothing goes until you check it and press send there.")+'</div></div></div>';
+}
+var QUOTE_SEEN="";
+var _v114out=showOut;
+showOut=function(t,out){
+  _v114out(t,out);
+  if(out.err || !quoteOn(t) || t.custom) return;
+  var s=document.querySelector("#out .slip"); if(!s) return;
+  s.insertAdjacentHTML("afterend", quoteHtml(t)); QUOTE_SEEN=t.id;
+};
+document.addEventListener("click",function(e){
+  var w=e.target.closest("#qWa"), c=e.target.closest("#qCall");
+  if(w){ w.href="https://wa.me/"+QUOTE_WA+"?text="+encodeURIComponent(quoteText()); try{ gtag("event","quote_click",{tool:cur.id}); }catch(x){} }
+  if(c){ try{ gtag("event","quote_call",{tool:cur.id}); }catch(x){} }
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-bh]"), a=e.target.closest("[data-ar]"), l=e.target.closest("#loomC");
+  if(b){ var k=b.dataset.bh, id="fx"; if(k==="gold"||k==="silver"){ id="gold"; state.gold=state.gold||{}; state.gold.pu=(k==="silver")?"ag":(state.gold.pu==="ag"||!state.gold.pu)?"24":state.gold.pu; }
+    else { state.fx=state.fx||{}; state.fx.c=k; state.fx.rate=fxRate(k); state.fx._fx=FX_DATE[1]; }
+    openedInApp=true; if(location.hash==="#"+id) openTool(id); else location.hash="#"+id; }
+  if(a){ e.preventDefault(); autoUse(a.dataset.ar); toast(L("आजको दर राखियो ✓","Now using today's rate ✓")); }
+  if(l) loomStart(true);
+});
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) autoRefresh(false); });
+window.addEventListener("online",function(){ autoRefresh(false); });
+setTimeout(function(){ autoRefresh(true); }, 600);
 document.body.dataset.theme=THEME; themeColor();
 document.body.dataset.bg=BG;
 document.body.dataset.cat=(cur?cur.cat:"");
