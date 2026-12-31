@@ -1262,7 +1262,7 @@ body[data-theme="dark"] .pic,body[data-theme="dark"] .tpatch{filter:brightness(.
 .cg>.tcard:first-child .sb,.cg>.tcard:last-child:nth-child(even) .sb{display:block;padding:4px 0 0;font-size:13px}}
 /* pictures: colours */
 .scn{display:block;overflow:visible}
-.scn .k{fill:#1B1420}.scn .r{fill:#D42A3C}.scn .y{fill:#F9B90A}.scn .g{fill:#0E8A60}.scn .gl{fill:#2BA97C}.scn .b{fill:#3450C8}.scn .bl{fill:#5B75E6}.scn .w{fill:#fff}.scn .s{fill:#BDE4F7}.scn .c{fill:#FFF6E0}.scn .n{fill:#C4502F}.scn .e{fill:#C3C7D3}.scn .o{fill:#B87A45}.scn .skin{fill:#E0A878}
+.scn .ik{fill:#1B1420}.scn .r{fill:#D42A3C}.scn .y{fill:#F9B90A}.scn .g{fill:#0E8A60}.scn .gl{fill:#2BA97C}.scn .b{fill:#3450C8}.scn .bl{fill:#5B75E6}.scn .w{fill:#fff}.scn .s{fill:#BDE4F7}.scn .c{fill:#FFF6E0}.scn .n{fill:#C4502F}.scn .e{fill:#C3C7D3}.scn .o{fill:#B87A45}.scn .skin{fill:#E0A878}
 .scn .ol{stroke:#1B1420;stroke-width:1.6;stroke-linejoin:round}.scn .ow{stroke:#fff;stroke-width:1.6}.scn .no{fill:none;stroke:#1B1420;stroke-width:2.4}
 .scn .l,.scn .lw,.scn .ly,.scn .lr,.scn .lg,.scn .lb,.scn .lc,.scn .le{fill:none;stroke:#1B1420;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .scn .lw{stroke:#fff}.scn .ly{stroke:#F9B90A;stroke-width:2.4}.scn .lr{stroke:#D42A3C}.scn .lg{stroke:#0E8A60;stroke-width:2.8}.scn .lb{stroke:#3450C8;stroke-width:2.2}.scn .lc{stroke:#FFE3C7;stroke-width:1.4}.scn .le{stroke:#A9AEBD}
@@ -4483,7 +4483,7 @@ function loomStart(fresh){
   step();
 }
 /* ================= v11.4 चलचित्र: one small moving picture per tool =================
-   SCENES[id] is a 64×48 SVG drawn with a few helpers. The first class is the colour (k ink, r red, y yellow, g green, b blue,
+   SCENES[id] is a 64×48 SVG drawn with a few helpers. The first class is the colour (ik ink, r red, y yellow, g green, b blue,
    w white, s sky, c cream, n brick, e grey, o wood, l/lw/lr… = line), the rest say how the part moves when the card "plays"
    (.run): drop, up, rise, wide, pop, draw, sl, sr, spin, swing, blink, roll; d1…d7 = later. Standing still it is a finished picture. */
 var SCENES = (function(){
@@ -4499,27 +4499,27 @@ var SCENES = (function(){
   function tag(c,m){ return G(m, P("M12 24L26 10h22a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H26z",c)+C(25,24,3,"w")); }
   function cal(c,x){ return R(x,10,24,28,"w ol",3)+P("M"+x+" 18v-5a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v5z",c)+P("M"+(x+6)+" 7v5M"+(x+18)+" 7v5","l"); }
   return {
-  glass: R(12,5,40,38,"k",2)+R(15,8,16,32,"s")+G("sr",R(33,8,16,32,"s")+P("M37 21l8-9M37 28l8-9","lw")+R(34,23,2,5,"k")),
+  glass: R(12,5,40,38,"ik",2)+R(15,8,16,32,"s")+G("sr",R(33,8,16,32,"s")+P("M37 21l8-9M37 28l8-9","lw")+R(34,23,2,5,"ik")),
   ceiling: R(6,5,52,38,"c",2)+P("M6 7a2 2 0 0 1 2-2h48a2 2 0 0 1 2 2L47 17H17z","w ol")+P("M23 5l3 12M41 5l-3 12M12 11h40","le")+P("M27 9h10l1 5H26z","y")+P("M26 14h12l9 27H17z","y beam blink")+P("M17 17v24M47 17v24","le"),
   solar: G("spin",C(50,12,5,"y")+P("M50 2v3M50 19v3M40 12h3M57 12h3M43 5l2 2M55 17l2 2M57 5l-2 2M45 17l-2 2","ly"))+P("M8 37l7-20h26l7 20z","b")+P("M12 27h32M24 17l-2 20M33 17l2 20","lw")+P("M28 37v6M18 43h20","l"),
-  paint: R(8,6,48,37,"w",2)+R(8,10,40,13,"r wide")+R(8,25,28,13,"r wide d2")+G("roll",R(45,7,7,19,"y ol",2)+P("M52 16h6v13h-8v5","l")+R(48,33,4,10,"k",2)),
+  paint: R(8,6,48,37,"w",2)+R(8,10,40,13,"r wide")+R(8,25,28,13,"r wide d2")+G("roll",R(45,7,7,19,"y ol",2)+P("M52 16h6v13h-8v5","l")+R(48,33,4,10,"ik",2)),
   tile: each([[13,5],[32,5],[13,24],[32,24]],function(p,i){ return R(p[0],p[1],17,17,(i%3?"b":"w ol")+" drop d"+i,1); })+C(21.5,13.5,3.5,"b pop d5")+C(40.5,32.5,3.5,"b pop d6")+C(40.5,13.5,3.5,"w pop d5")+C(21.5,32.5,3.5,"w pop d6"),
   cement: base+G("drop",P("M20 12h24l4 31H16z","e ol")+P("M22 12l3-6h14l3 6z","w ol")+P("M18.6 22h26.8l1.3 11H17.3z","r")+T(32,31,9,"५० kg","w"))+C(10,40,3,"e pop d3")+C(54,39,4,"e pop d4")+C(6,42,2,"e pop d5"),
   brick: base+each([[8,34,0],[24,34,1],[40,34,2],[16,25,3],[32,25,4],[24,16,5]],function(b){ return R(b[0],b[1],15,8,"n drop d"+b[2],1); }),
   rod: each([12,22,32],function(y,i){ return G("sr d"+i,R(6,y,52,5,"e ol",2)+P("M12 "+y+"l3 5M20 "+y+"l3 5M28 "+y+"l3 5M36 "+y+"l3 5M44 "+y+"l3 5","l")); }),
-  plaster: R(6,6,52,37,"n",2)+P("M6 15h52M6 24h52M6 33h52M20 6v9M42 6v9M31 15v9M50 15v9M42 24v9M50 33v10","lc")+R(6,6,30,37,"c wide",2)+G("roll",P("M33 12h7v24h-7z","e ol")+P("M40 24h6","l")+R(46,20,11,7,"k",3)),
-  tank: base+R(24,4,16,5,"k",2)+R(14,8,36,35,"s ol",5)+P("M15 24h34v14a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z","b rise")+P("M15 17h34M15 33h34","l")+C(56,30,2.4,"b drop d4")+P("M50 26h6v2","l"),
+  plaster: R(6,6,52,37,"n",2)+P("M6 15h52M6 24h52M6 33h52M20 6v9M42 6v9M31 15v9M50 15v9M42 24v9M50 33v10","lc")+R(6,6,30,37,"c wide",2)+G("roll",P("M33 12h7v24h-7z","e ol")+P("M40 24h6","l")+R(46,20,11,7,"ik",3)),
+  tank: base+R(24,4,16,5,"ik",2)+R(14,8,36,35,"s ol",5)+P("M15 24h34v14a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z","b rise")+P("M15 17h34M15 33h34","l")+C(56,30,2.4,"b drop d4")+P("M50 26h6v2","l"),
   timber: base+each([[14,34],[32,34],[50,34],[23,19],[41,19]],function(c,i){ return G("drop d"+i,C(c[0],c[1],8.4,"o ol")+C(c[0],c[1],5,"lc")+C(c[0],c[1],2,"lc")); }),
   roofsheet: base+R(16,25,32,18,"w ol")+R(28,31,8,12,"o")+G("drop",P("M8 27l9-19h30l9 19z","b ol")+P("M21 8l-5 19M28 8l-2 19M36 8l2 19M43 8l5 19","lw")),
   dhalan: base+R(12,24,5,19,"e rise ol")+R(29.5,24,5,19,"e rise ol")+R(47,24,5,19,"e rise ol")+R(7,17,50,7,"y wide d2")+P("M14 17V8M20 17V8M32 17V8M44 17V8M50 17V8","l"),
   septic: R(0,14,64,34,"o")+P("M0 14h64","lg")+R(12,20,40,22,"w ol",2)+R(13.5,29,18,11.5,"g rise")+R(34,33,16.5,7.5,"b rise d3")+P("M32.5 20v22","l")+P("M20 20V8h-8","l")+P("M44 20v-6","l"),
-  mix: base+P("M5 43l6-10 6 10z","e rise")+P("M19 43l9-18 9 18z","y rise d1")+P("M35 43l12-27 12 27z","o rise d2")+T(11,29,10,"१","k")+T(28,21,10,"२","k")+T(47,12,10,"४","k"),
+  mix: base+P("M5 43l6-10 6 10z","e rise")+P("M19 43l9-18 9 18z","y rise d1")+P("M35 43l12-27 12 27z","o rise d2")+T(11,30,11,"१","ik")+T(28,22,11,"२","ik")+T(47,13,11,"४","ik"),
   jagga: P("M5 16l17-6 20 6 17-6v28l-17 6-20-6-17 6z","g")+P("M22 10v28l20 6V16z","gl")+P("M5 30l17-6 20 7 17-8","lw")+G("drop d1",P("M32 31c-6-8-9-11-9-16a9 9 0 0 1 18 0c0 5-3 8-9 16z","r")+C(32,15,3.4,"w")),
-  date: G("sl",cal("r",5)+T(17,33,14,"१६","k"))+G("sr",cal("b",35)+T(47,33,14,"31","k")),
-  calc: R(17,3,30,42,"k",4)+R(21,7,22,9,"y",1)+T(32,14.4,8,"+१३%","k")+each([0,1,2,3,4,5,6,7,8],function(i){ return R(21+(i%3)*8,20+Math.floor(i/3)*7.6,6,5.4,(i===8?"r":"w")+" pop d"+(i%8),1); }),
+  date: G("sl",cal("r",5)+T(17,33,14,"१६","ik"))+G("sr",cal("b",35)+T(47,33,14,"31","ik")),
+  calc: R(17,3,30,42,"ik",4)+R(21,7,22,9,"y",1)+T(32,14.4,8,"+१३%","ik")+each([0,1,2,3,4,5,6,7,8],function(i){ return R(21+(i%3)*8,20+Math.floor(i/3)*7.6,6,5.4,(i===8?"r":"w")+" pop d"+(i%8),1); }),
   tola: base+P("M32 9v34M24 43h16","l")+G("swing",P("M12 12h40","l")+P("M12 12l-7 14h14zM52 12l-7 14h14z","l")+P("M4 26h16a8 6 0 0 1-16 0z","y ol")+P("M44 26h16a8 6 0 0 1-16 0z","e ol")+R(8,20,8,5,"y ol",1))+C(32,9,3,"r"),
   gold: G("swing",C(32,29,13,"ring"))+P("M24 10l4-6h8l4 6-8 9z","s ol up")+P("M24 10h16M29 10l3 8 3-8","l")+P("M51 8l1.6 4 4 1.6-4 1.6L51 19.200l-1.6-4-4-1.6 4-1.600zM11 20l1.200 3 3 1.200-3 1.200L11 28.400l-1.200-3-3-1.200 3-1.200z","y pop d3"),
-  customs: P("M2 38h60","l")+each([8,20,32,44,56],function(x){ return C(x,42,3,"k"); })+G("roll",R(26,8,12,8,"no",3)+R(14,13,36,23,"r",4)+R(21,13,4,23,"y")+R(39,13,4,23,"y")),
+  customs: P("M2 38h60","l")+each([8,20,32,44,56],function(x){ return C(x,42,3,"ik"); })+G("roll",R(26,8,12,8,"no",3)+R(14,13,36,23,"r",4)+R(21,13,4,23,"y")+R(39,13,4,23,"y")),
   patro: R(12,7,40,37,"w ol",3)+P("M12 18V10a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v8z","r")+P("M21 4v6M43 4v6","l")+each([0,1,2,3,4,5,6,7,8,9],function(i){ return R(17+(i%5)*6.4,22+Math.floor(i/5)*7,4.400,4.400,(i===6?"r":"e")+" pop d"+(i%7),1); })+P("M47 36a4 4 0 1 1-5-3 3.400 3.400 0 0 0 5 3z","y"),
   vedic: R(4,30,56,14,"g",2)+G("up",C(32,28,11,"y")+P("M32 11v-5M18 16l-4-4M46 16l4-4M14 27H8M50 27h6","ly"))+P("M4 30h56v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z","g")+P("M12 37h12M32 37h20","lw"),
   kundali: R(13,5,38,38,"c ol")+P("M13 5l38 38M51 5L13 43","lr draw")+P("M32 5l19 19-19 19-19-19z","lr draw d2")+C(32,15,2.500,"y pop d4")+C(20,24,2.500,"g pop d5")+C(44,24,2.500,"b pop d6")+C(32,33,2.500,"r pop d7"),
@@ -4533,29 +4533,29 @@ var SCENES = (function(){
   fdcmp: base+coins(18,39,3,0)+coins(44,39,7,1)+P("M44 2l1.600 3.600 4 .4-3 2.700.900 3.900-3.500-2-3.500 2 .900-3.900-3-2.700 4-.4z","r pop d7"),
   udharo: R(14,4,36,40,"r",3)+R(20,4,30,40,"c",2)+P("M25 13h19","lb draw")+P("M25 20h14","lb draw d1")+P("M25 27h19","lb draw d2")+G("roll",P("M38 40l3-8 12-14 5 4-12 14z","y ol")+P("M38 40l3-8 5 4z","c ol")),
   tax: R(12,4,32,40,"w ol",2)+P("M18 12h20M18 18h20M18 24h12","le")+G("pop d2",C(43,32,12,"r")+C(43,32,9.500,"lw")+T(43,36,11,"कर","w")),
-  words: R(4,14,24,20,"g",2)+T(16,28,11,"१००","w")+P("M31 24h5M34 21l3 3-3 3","l")+G("pop d2",R(39,12,22,24,"c ol",3)+T(50,22,8,"एक","k")+T(50,32,8,"सय","k")),
+  words: R(4,14,24,20,"g",2)+T(16,28,11,"१००","w")+P("M31 24h5M34 21l3 3-3 3","l")+G("pop d2",R(39,12,22,24,"c ol",3)+T(50,22,8,"एक","ik")+T(50,32,8,"सय","ik")),
   emi: base+R(8,22,24,21,"c ol")+P("M4 24L20 9l16 15z","r")+R(16,31,8,12,"o")+coins(49,39,5,1),
-  fx: G("sl",C(21,24,14,"g")+T(21,30,16,"$","w"))+G("sr",C(43,24,14,"y ol")+T(43,29.500,14,"रु","k")),
+  fx: G("sl",C(21,24,14,"g")+T(21,30,16,"$","w"))+G("sr",C(43,24,14,"y ol")+T(43,29.500,14,"रु","ik")),
   emicmp: base+R(9,28,11,15,"g rise")+R(26,18,11,25,"y rise d1")+R(43,7,11,36,"r rise d2"),
   gratuity: R(14,22,36,22,"r",2)+R(29,22,6,22,"y")+G("up",R(11,15,42,8,"r ol",2)+R(29,15,6,8,"y")+P("M32 15c-5-9-14-9-12-3 1 3 7 3 12 3zM32 15c5-9 14-9 12-3-1 3-7 3-12 3z","y ol")),
-  pfcit: R(12,5,40,35,"b",3)+R(16,9,32,27,"bl",2)+R(16,40,6,4,"k")+R(42,40,6,4,"k")+G("spin",C(32,22.500,8,"y")+P("M32 14.500v16M24 22.500h16","l"))+C(32,22.500,3,"w"),
-  invoice: G("up",P("M19 4h26v34l-4.300-3-4.300 3-4.400-3-4.300 3-4.400-3-4.300 3z","w ol")+P("M24 11h16M24 17h10","le")+R(24,23,16,6,"y"))+R(10,36,44,8,"k",3),
-  stackdisc: G("sl",P("M8 20L18 8h22v24H18z","y")+T(29,24,10,"१०%","k"))+G("sr d1",P("M22 32l10-12h24v24H32z","r")+T(44,36,10,"+५%","w")),
+  pfcit: R(12,5,40,35,"b",3)+R(16,9,32,27,"bl",2)+R(16,40,6,4,"ik")+R(42,40,6,4,"ik")+G("spin",C(32,22.500,8,"y")+P("M32 14.500v16M24 22.500h16","l"))+C(32,22.500,3,"w"),
+  invoice: G("up",P("M19 4h26v34l-4.300-3-4.300 3-4.400-3-4.300 3-4.400-3-4.300 3z","w ol")+P("M24 11h16M24 17h10","le")+R(24,23,16,6,"y"))+R(10,36,44,8,"ik",3),
+  stackdisc: G("sl",P("M8 20L18 8h22v24H18z","y")+T(29,24,10,"१०%","ik"))+G("sr d1",P("M22 32l10-12h24v24H32z","r")+T(44,36,10,"+५%","w")),
   nepse: each([[9,24,12,"g"],[21,28,9,"r"],[33,18,14,"g"],[45,9,16,"g"]],function(b,i){ return P("M"+(b[0]+4)+" "+(b[1]-5)+"v"+(b[2]+10),"l")+R(b[0],b[1],8,b[2],b[3]+" rise d"+i,1); })+P("M6 42h52","l"),
   age: base+P("M10 27a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v16H10z","r")+P("M10 29c4 5 7 5 11 0 4 5 7 5 11 0 4 5 7 5 11 0 4 5 7 5 11 0v-2a4 4 0 0 0-4-4H14a4 4 0 0 0-4 4z","w")+each([20,32,44],function(x,i){ return R(x-1.500,13,3,10,"b")+P("M"+x+" 12c-3-2-2-5 0-8 2 3 3 6 0 8z","y flick d"+i); }),
   conv: R(3,24,58,16,"y",2)+P("M9 24v8M15 24v5M21 24v8M27 24v5M33 24v8M39 24v5M45 24v8M51 24v5M57 24v8","l")+G("roll",P("M20 20l5-6h6l5 6z","r")+P("M28 14V6","l")),
-  weight: base+P("M14 11h36l-5 8H19z","e ol")+P("M18 19h28l5 24H13z","r")+C(32,31,9,"w")+G("dial",P("M32 31v-7","l"))+C(32,31,1.800,"k"),
+  weight: base+P("M14 11h36l-5 8H19z","e ol")+P("M18 19h28l5 24H13z","r")+C(32,31,9,"w")+G("dial",P("M32 31v-7","l"))+C(32,31,1.800,"ik"),
   cashnote: each([["g",6,0],["b",14,1],["r",22,2]],function(n,i){ return G("sr d"+n[2],R(8+i*5,n[1],38,20,n[0]+" ow",2)+C(27+i*5,n[1]+10,5,"w")); })+T(37,35.200,8,"रु","r"),
-  u2p: G("sl",R(5,10,24,28,"b",4)+T(17,31,18,"क","w"))+G("sr",R(35,10,24,28,"c ol",4)+T(47,30,17,"s","k")),
-  bhada: P("M2 41h60","l")+P("M6 45h8M24 45h8M42 45h8","le")+G("roll",R(6,13,30,22,"r",2)+P("M36 19h11l8 9v7H36z","y ol")+P("M40 22h6l4 6H40z","s")+C(17,36,5,"k")+C(17,36,2,"w")+C(45,36,5,"k")+C(45,36,2,"w")),
-  preeti: G("sl",R(5,10,24,28,"c ol",4)+T(17,30,17,"s","k"))+G("sr",R(35,10,24,28,"r",4)+T(47,31,18,"क","w")),
+  u2p: G("sl",R(5,10,24,28,"b",4)+T(17,31,18,"क","w"))+G("sr",R(35,10,24,28,"c ol",4)+T(47,30,17,"s","ik")),
+  bhada: P("M2 41h60","l")+P("M6 45h8M24 45h8M42 45h8","le")+G("roll",R(6,13,30,22,"r",2)+P("M36 19h11l8 9v7H36z","y ol")+P("M40 22h6l4 6H40z","s")+C(17,36,5,"ik")+C(17,36,2,"w")+C(45,36,5,"ik")+C(45,36,2,"w")),
+  preeti: G("sl",R(5,10,24,28,"c ol",4)+T(17,30,17,"s","ik"))+G("sr",R(35,10,24,28,"r",4)+T(47,31,18,"क","w")),
   vol: P("M32 4l19 10v20L32 45 13 34V14z","s ol")+P("M13 24l19 10 19-10v10L32 45 13 34z","b rise")+P("M13 14l19 10 19-10M32 24v21","l"),
   temp: R(20,3,12,30,"w ol",6)+C(26,36,9,"r")+R(23.500,12,5,24,"r rise",2)+P("M36 9h5M36 16h5M36 23h5","l")+G("spin",C(53,13,4,"y")+P("M53 5v2M53 19v2M45 13h2M59 13h2","ly")),
-  elec: C(32,20,20,"y beam blink")+P("M32 5a14 14 0 0 1 8 25.500V35H24v-4.500A14 14 0 0 1 32 5z","y ol")+R(25,35,14,4,"e")+R(27,40,10,4,"k",2)+P("M34 11l-8 11h6l-2 9 8-12h-6z","r pop"),
-  digits: G("sl",R(5,8,24,32,"r",3)+T(17,32,22,"५","w"))+G("sr",R(35,8,24,32,"w ol",3)+T(47,32,22,"5","k")),
+  elec: C(32,20,20,"y beam blink")+P("M32 5a14 14 0 0 1 8 25.500V35H24v-4.500A14 14 0 0 1 32 5z","y ol")+R(25,35,14,4,"e")+R(27,40,10,4,"ik",2)+P("M34 11l-8 11h6l-2 9 8-12h-6z","r pop"),
+  digits: G("sl",R(5,8,24,32,"r",3)+T(17,32,22,"५","w"))+G("sr",R(35,8,24,32,"w ol",3)+T(47,32,22,"5","ik")),
   wclock: C(32,24,19,"b")+P("M16 15c5-2 9 1 13 0 3 3-1 6-5 7-3 3-7 2-11 3-1-4 0-7 3-10zM38 27c5-1 9 1 11 4-3 6-8 10-13 11-2-5 0-11 2-15zM37 7c4 1 7 3 9 6-3 2-7 1-9-1z","g")+G("hand",P("M32 24V11","lw"))+P("M32 24l8 5","lw")+C(32,24,2,"y"),
-  uprice: P("M4 9h7l6 24h30l6-18H14","l")+P("M14.500 15H53l-6 18H18.500z","s ol")+R(23,7,8,17,"r drop d1",1)+R(33,11,8,13,"g drop d2",1)+C(23,40,3.600,"k")+C(43,40,3.600,"k"),
-  gpa: G("up",P("M18 23v11c7 6 21 6 28 0V23z","b")+P("M4 19L32 7l28 12-28 12z","k")+P("M32 19l20 6v9","ly")+C(52,36,3,"y"))
+  uprice: P("M4 9h7l6 24h30l6-18H14","l")+P("M14.500 15H53l-6 18H18.500z","s ol")+R(23,7,8,17,"r drop d1",1)+R(33,11,8,13,"g drop d2",1)+C(23,40,3.600,"ik")+C(43,40,3.600,"ik"),
+  gpa: G("up",P("M18 23v11c7 6 21 6 28 0V23z","b")+P("M4 19L32 7l28 12-28 12z","ik")+P("M32 19l20 6v9","ly")+C(52,36,3,"y"))
   };
 })();
 var PTINT = {}; (function(){ var n = {}; TOOLS.forEach(function(t){ n[t.cat] = n[t.cat] || 0; PTINT[t.id] = " p" + (n[t.cat]++ % 3); }); })();
