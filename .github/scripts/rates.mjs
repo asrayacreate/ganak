@@ -52,11 +52,15 @@ try {
   if (!within(gold, 80000, 900000) || !within(silver, 800, 30000)) throw new Error("gold " + gold + ", silver " + silver);
   if (!/^20\d\d-/.test(date) || date > today) throw new Error("gold date " + date);
   if (out.metal && recent(out.metal.date) && (jump(gold, out.metal.gold) || jump(silver, out.metal.silver))) throw new Error("gold/silver jumped: " + JSON.stringify(out.metal) + " → " + gold + "/" + silver);
-  /* the feed opens each day with yesterday's price under today's date; until the new rate is out (about 11:00 Nepal) an unchanged price keeps its own date */
-  const early = (Math.floor(Date.now() / 60000) + 345) % 1440 < 660, same = out.metal && gold === out.metal.gold && silver === out.metal.silver;
-  if (date === today && early && same) console.log("gold/silver: no new rate yet today, keeping " + out.metal.date);
+  /* the feed opens each day with yesterday's price under today's date. A changed price is the new rate; an unchanged one keeps its
+     own date until 14:00 Nepal (the new rate may only be late), and all Saturday, when no rate is set */
+  const min = (Math.floor(Date.now() / 60000) + 345) % 1440, same = out.metal && gold === out.metal.gold && silver === out.metal.silver;
+  const saturday = new Date(today).getUTCDay() === 6;
+  if (date === today && date > (out.metal ? out.metal.date : "") && same && (min < 840 || saturday)) console.log("gold/silver: no new rate yet today, keeping " + out.metal.date);
   else if (!out.metal || date >= out.metal.date) out.metal = { date, gold, silver };
 } catch (e) { bad++; console.log("::warning::" + e.message); }
 writeFileSync(file, JSON.stringify(out) + "\n");
+/* for rates.sh: is today's gold rate in? (no rate is set on Saturdays, so there is nothing to wait for) */
+if (process.env.STATE) writeFileSync(process.env.STATE, (out.metal && out.metal.date === today) || new Date(today).getUTCDay() === 6 ? "done" : "waiting");
 console.log(JSON.stringify(out));
 if (bad === 2) process.exit(1);   /* both sources down: a red run, so it gets noticed */
