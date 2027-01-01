@@ -1,39 +1,37 @@
 name: rates
 # Today's gold/silver and currency rates for the app → rates.json on the "rates" branch (never on main,
-# so the live site is not touched and no app build starts). On any other branch: a dry run that only prints.
+# so the live site is not touched and no app build starts). On any other branch: one dry run that only prints.
+# How a run waits for the day's gold rate: .github/scripts/rates.sh
 on:
   schedule:
-    - cron: "20 18 * * *"   # 00:05 Nepal: NRB's new day
-    - cron: "17,47 5-9 * * *"   # 11:02 to 15:32 Nepal, every half hour: the gold rate comes out about 11, and GitHub can skip or delay a run
+    - cron: "13,43 * * * *"   # GitHub drops most of these and starts the rest hours late; any one from 03:00 Nepal on is enough
   workflow_dispatch:
+    inputs:
+      go_on: { description: "set by a run that hands over to the next", required: false, default: "" }
   push:
-    paths: [".github/workflows/rates.yml", ".github/scripts/rates.mjs"]
+    paths: [".github/workflows/rates.yml", ".github/scripts/rates.mjs", ".github/scripts/rates.sh"]
 permissions:
   contents: write
-concurrency: rates
+  actions: write   # to hand over to the next run
 jobs:
   rates:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: Last good rates
+      - name: Is another run already waiting for today's rate?
+        id: other
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          mkdir -p "$RUNNER_TEMP/r"
-          if git fetch -q --depth=1 origin rates; then git show FETCH_HEAD:rates.json > "$RUNNER_TEMP/r/rates.json"; fi
-      - name: Fetch and check
-        env: { SHOW: "1" }
-        run: node .github/scripts/rates.mjs "$RUNNER_TEMP/r/rates.json"
-      - name: Save on the rates branch
-        if: github.ref == 'refs/heads/main'
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/rates.yml/runs?status=in_progress&branch=main" --jq "[.workflow_runs[]|select(.id<$GITHUB_RUN_ID)]|length" || echo 0)
+          echo "others: $n"; echo "n=$n" >> "$GITHUB_OUTPUT"
+      - name: Fetch, check, save
+        env:
+          SHOW: "1"
+          GH_TOKEN: ${{ github.token }}
+          LIVE: ${{ github.ref == 'refs/heads/main' && '1' || '' }}
+          WAIT: ${{ github.ref == 'refs/heads/main' && (steps.other.outputs.n == '0' || github.event.inputs.go_on == '1') && '1' || '' }}
         run: |
-          cd "$RUNNER_TEMP/r"
-          if git -C "$GITHUB_WORKSPACE" show FETCH_HEAD:rates.json 2>/dev/null | cmp -s - rates.json; then echo "no change"; exit 0; fi
-          cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          blob=$(git hash-object -w "$RUNNER_TEMP/r/rates.json")
-          tree=$(printf '100644 blob %s\trates.json\n' "$blob" | git mktree)
-          parent=""; if git ls-remote --exit-code origin refs/heads/rates >/dev/null; then parent="-p $(git rev-parse FETCH_HEAD)"; fi
-          commit=$(git commit-tree "$tree" $parent -m "rates $(date -u +%F)")
-          git push origin "$commit:refs/heads/rates"
+          bash .github/scripts/rates.sh
